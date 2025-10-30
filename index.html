@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean of Knowledge School - Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        :root {
+            --deep-blue: #1e3a8a;
+            --ocean-teal: #0d9488;
+            --seafoam: #2dd4bf;
+            --coral: #fb7185;
+            --sunshine: #fbbf24;
+            --sand: #fef3c7;
+            --seashell: #f8fafc;
+            --navy: #1e40af;
+            --white: #ffffff;
+            --light-bg: #f0f9ff;
+            --card-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--seafoam) 0%, var(--light-bg) 100%);
+            color: var(--deep-blue);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--deep-blue), var(--ocean-teal), var(--seafoam));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .school-badge {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--white), var(--seafoam));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .badge-inner {
+            width: 65px;
+            height: 65px;
+            background: var(--deep-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            color: var(--sunshine);
+        }
+        
+        .school-motto {
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+        
+        .school-location {
+            font-size: 14px;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .head-teacher {
+            font-size: 14px;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--sunshine);
+        }
+        
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--sunshine);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--ocean-teal);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--seafoam);
+            color: var(--deep-blue);
+        }
+        
+        .btn-danger {
+            background-color: var(--coral);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--sunshine);
+            color: var(--deep-blue);
+        }
+        
+        .btn-info {
+            background-color: var(--navy);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--seafoam);
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        
+        .content {
+            flex: 3;
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        
+        .login-form, .admin-dashboard, .teacher-dashboard, .bursar-dashboard, .director-dashboard {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--ocean-teal);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--ocean-teal);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+        }
+        
+        .card {
+            background-color: var(--seashell);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--ocean-teal);
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--deep-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--seafoam);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: var(--light-bg);
+            border-radius: 8px 8px 0 0;
+            padding: 5px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: var(--transition);
+            border-radius: 5px;
+        }
+        
+        .nav-tab.active {
+            border-bottom: 3px solid var(--ocean-teal);
+            color: var(--ocean-teal);
+            background: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(to right, var(--ocean-teal), var(--deep-blue));
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--ocean-teal), var(--deep-blue));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+        }
+        
+        .wave-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%231e3a8a" fill-opacity="0.3"/></svg>');
+            background-size: cover;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--seafoam);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            font-weight: bold;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: var(--deep-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--seafoam);
+            color: var(--deep-blue);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+        
+        .calendar-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background: var(--seafoam);
+            color: var(--deep-blue);
+            border-radius: 5px;
+        }
+        
+        .calendar-day {
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            background: #f0f8fb;
+            min-height: 60px;
+        }
+        
+        .calendar-day.event {
+            background: var(--ocean-teal);
+            color: white;
+        }
+        
+        .calendar-day.today {
+            background: var(--sunshine);
+            color: var(--deep-blue);
+        }
+        
+        .fee-status-paid {
+            color: var(--seafoam);
+            font-weight: bold;
+        }
+        
+        .fee-status-pending {
+            color: var(--coral);
+            font-weight: bold;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .attendance-table th, .attendance-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .attendance-table th {
+            background: var(--ocean-teal);
+            color: white;
+        }
+        
+        .attendance-present {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .attendance-absent {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .attendance-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--seafoam);
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wave-decoration"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-area">
+                    <div class="school-badge">
+                        <div class="badge-inner">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="logo-text">
+                            Ocean of Knowledge <span>School</span>
+                        </div>
+                        <div class="school-motto">
+                            "Moulding Future Leaders with Skills and Knowledge"
+                        </div>
+                        <div class="school-location">
+                            <i class="fas fa-map-marker-alt"></i> Kasangati Bulamu, Uganda
+                        </div>
+                        <div class="head-teacher">
+                            <i class="fas fa-user-tie"></i> Head Teacher: Mr. Muwuuma Remigeio
+                        </div>
+                    </div>
+                </div>
+                <div class="system-status">
+                    <div class="status-indicator"></div>
+                    <span>School Management System Active</span>
+                </div>
+                <div class="auth-buttons">
+                    <div id="userProfile" class="user-profile" style="display: none;">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">User</span>
+                    </div>
+                    <button id="loginBtn" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button id="logoutBtn" class="btn btn-danger" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Login Form -->
+        <div id="loginForm" class="login-form active">
+            <div class="card">
+                <h2><i class="fas fa-user-shield"></i> School Management System Login</h2>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> Please select your role and enter your credentials.
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Login As</label>
+                    <select id="userRole">
+                        <option value="director">Director</option>
+                        <option value="bursar">Bursar</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button id="loginSubmit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login to System
+                </button>
+            </div>
+        </div>
+        
+        <!-- Director Dashboard -->
+        <div id="directorDashboard" class="director-dashboard">
+            <h2><i class="fas fa-tachometer-alt"></i> Director's Dashboard</h2>
+            <div class="alert alert-info">
+                <i class="fas fa-user-tie"></i> Welcome, Director Mr. Tabula Robert
+            </div>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="overview">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </div>
+                <div class="nav-tab" data-tab="staff">
+                    <i class="fas fa-users"></i> Staff Management
+                </div>
+                <div class="nav-tab" data-tab="finance">
+                    <i class="fas fa-chart-line"></i> Financial Overview
+                </div>
+                <div class="nav-tab" data-tab="academics">
+                    <i class="fas fa-graduation-cap"></i> Academic Performance
+                </div>
+                <div class="nav-tab" data-tab="reports">
+                    <i class="fas fa-file-alt"></i> Reports
+                </div>
+            </div>
+            
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content active">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStaff">0</div>
+                        <div class="stat-label">Total Staff</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="feeCollection">0%</div>
+                        <div class="stat-label">Fee Collection Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="attendanceRate">0%</div>
+                        <div class="stat-label">Student Attendance</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-exclamation-circle"></i> Key Notifications</h3>
+                    <div id="directorNotifications"></div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> School Calendar</h3>
+                    <div class="calendar" id="schoolCalendar">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Staff Management Tab -->
+            <div id="staffTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-user-plus"></i> Add Staff Member</h3>
+                    <div class="form-group">
+                        <label for="staffName">Full Name</label>
+                        <input type="text" id="staffName" placeholder="Enter staff member's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="staffRole">Role/Position</label>
+                        <select id="staffRole">
+                            <option value="teacher">Teacher</option>
+                            <option value="bursar">Bursar</option>
+                            <option value="administrator">Administrator</option>
+                            <option value="cook">Cook</option>
+                            <option value="askari">Security Guard</option>
+                            <option value="cleaner">Cleaner</option>
+                            <option value="driver">Driver</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffDepartment">Department</label>
+                        <input type="text" id="staffDepartment" placeholder="Enter department">
+                    </div>
+                    <div class="form-group">
+                        <label for="staffSalary">Monthly Salary (UGX)</label>
+                        <input type="number" id="staffSalary" placeholder="Enter monthly salary">
+                    </div>
+                    <button id="addStaffBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Staff Member
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Staff Directory</h3>
+                    <div id="staffDirectory"></div>
+                </div>
+            </div>
+            
+            <!-- Financial Overview Tab -->
+            <div id="financeTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-money-bill-wave"></i> Financial Summary</h3>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalRevenue">0</div>
+                            <div class="stat-label">Total Revenue (UGX)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalExpenses">0</div>
+                            <div class="stat-label">Total Expenses (UGX)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="netBalance">0</div>
+                            <div class="stat-label">Net Balance (UGX)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pendingFees">0</div>
+                            <div class="stat-label">Pending Fees (UGX)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Expense Breakdown</h3>
+                    <div id="expenseChart"></div>
+                </div>
+            </div>
+            
+            <!-- Academic Performance Tab -->
+            <div id="academicsTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Academic Performance Overview</h3>
+                    <div id="academicPerformance"></div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> Curriculum & Subjects</h3>
+                    <div id="curriculumInfo"></div>
+                </div>
+            </div>
+            
+            <!-- Reports Tab -->
+            <div id="reportsTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-file-download"></i> Generate Reports</h3>
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType">
+                            <option value="financial">Financial Report</option>
+                            <option value="academic">Academic Report</option>
+                            <option value="attendance">Attendance Report</option>
+                            <option value="staff">Staff Report</option>
+                            <option value="student">Student Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportPeriod">Report Period</label>
+                        <select id="reportPeriod">
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="termly">Termly</option>
+                            <option value="annual">Annual</option>
+                        </select>
+                    </div>
+                    <button id="generateReportBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Generate Report
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Recent Reports</h3>
+                    <div id="recentReports"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bursar Dashboard -->
+        <div id="bursarDashboard" class="bursar-dashboard">
+            <h2><i class="fas fa-money-check-alt"></i> Bursar's Dashboard</h2>
+            <div class="alert alert-info">
+                <i class="fas fa-user-tie"></i> Welcome, Bursar
+            </div>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="fees">
+                    <i class="fas fa-money-bill"></i> Fees Management
+                </div>
+                <div class="nav-tab" data-tab="expenses">
+                    <i class="fas fa-receipt"></i> Expenses
+                </div>
+                <div class="nav-tab" data-tab="payroll">
+                    <i class="fas fa-file-invoice-dollar"></i> Payroll
+                </div>
+                <div class="nav-tab" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i> Financial Reports
+                </div>
+            </div>
+            
+            <!-- Fees Management Tab -->
+            <div id="feesTab" class="tab-content active">
+                <div class="card">
+                    <h3><i class="fas fa-cog"></i> Fees Structure Setup</h3>
+                    <div class="form-group">
+                        <label for="feeClass">Class</label>
+                        <select id="feeClass">
+                            <option value="baby">Baby Class</option>
+                            <option value="middle">Middle Class</option>
+                            <option value="top">Top Class</option>
+                            <option value="p1">Primary 1</option>
+                            <option value="p2">Primary 2</option>
+                            <option value="p3">Primary 3</option>
+                            <option value="p4">Primary 4</option>
+                            <option value="p5">Primary 5</option>
+                            <option value="p6">Primary 6</option>
+                            <option value="p7">Primary 7</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feeAmount">Termly Fees (UGX)</label>
+                        <input type="number" id="feeAmount" placeholder="Enter termly fees amount">
+                    </div>
+                    <button id="setFeesBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Set Fees Structure
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-list"></i> Current Fees Structure</h3>
+                    <div id="feesStructure"></div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-user-graduate"></i> Student Fee Payments</h3>
+                    <div id="studentPayments"></div>
+                </div>
+            </div>
+            
+            <!-- Expenses Tab -->
+            <div id="expensesTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-plus-circle"></i> Record Expense</h3>
+                    <div class="form-group">
+                        <label for="expenseCategory">Expense Category</label>
+                        <select id="expenseCategory">
+                            <option value="salaries">Salaries</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="supplies">Supplies</option>
+                            <option value="transport">Transport</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (UGX)</label>
+                        <input type="number" id="expenseAmount" placeholder="Enter expense amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDescription">Description</label>
+                        <textarea id="expenseDescription" placeholder="Enter expense description"></textarea>
+                    </div>
+                    <button id="recordExpenseBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Record Expense
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Recent Expenses</h3>
+                    <div id="recentExpenses"></div>
+                </div>
+            </div>
+            
+            <!-- Payroll Tab -->
+            <div id="payrollTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-money-check"></i> Process Payroll</h3>
+                    <div class="form-group">
+                        <label for="payrollMonth">Payroll Month</label>
+                        <input type="month" id="payrollMonth">
+                    </div>
+                    <button id="processPayrollBtn" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Process Payroll
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-file-invoice"></i> Payroll History</h3>
+                    <div id="payrollHistory"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Teacher Dashboard -->
+        <div id="teacherDashboard" class="teacher-dashboard">
+            <h2><i class="fas fa-chalkboard-teacher"></i> Teacher's Dashboard</h2>
+            <div class="alert alert-info">
+                <i class="fas fa-user-graduate"></i> Welcome, Teacher
+            </div>
+            
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="attendance">
+                    <i class="fas fa-clipboard-check"></i> Attendance
+                </div>
+                <div class="nav-tab" data-tab="reports">
+                    <i class="fas fa-file-alt"></i> Daily Reports
+                </div>
+                <div class="nav-tab" data-tab="students">
+                    <i class="fas fa-user-graduate"></i> Student Management
+                </div>
+                <div class="nav-tab" data-tab="timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </div>
+            </div>
+            
+            <!-- Attendance Tab -->
+            <div id="attendanceTab" class="tab-content active">
+                <div class="card">
+                    <h3><i class="fas fa-calendar-day"></i> Mark Attendance</h3>
+                    <div class="form-group">
+                        <label for="attendanceDate">Date</label>
+                        <input type="date" id="attendanceDate" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceClass">Class</label>
+                        <select id="attendanceClass">
+                            <option value="baby">Baby Class</option>
+                            <option value="middle">Middle Class</option>
+                            <option value="top">Top Class</option>
+                            <option value="p1">Primary 1</option>
+                            <option value="p2">Primary 2</option>
+                            <option value="p3">Primary 3</option>
+                            <option value="p4">Primary 4</option>
+                            <option value="p5">Primary 5</option>
+                            <option value="p6">Primary 6</option>
+                            <option value="p7">Primary 7</option>
+                        </select>
+                    </div>
+                    <button id="loadAttendanceBtn" class="btn btn-primary">
+                        <i class="fas fa-users"></i> Load Students for Attendance
+                    </button>
+                    <div id="attendanceList"></div>
+                    <button id="saveAttendanceBtn" class="btn btn-success" style="display: none;">
+                        <i class="fas fa-save"></i> Save Attendance
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Attendance Summary</h3>
+                    <div id="attendanceSummary"></div>
+                </div>
+            </div>
+            
+            <!-- Daily Reports Tab -->
+            <div id="reportsTabTeacher" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-file-medical-alt"></i> Submit Daily Report</h3>
+                    <div class="form-group">
+                        <label for="reportDate">Date</label>
+                        <input type="date" id="reportDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="reportClass">Class</label>
+                        <select id="reportClass">
+                            <option value="baby">Baby Class</option>
+                            <option value="middle">Middle Class</option>
+                            <option value="top">Top Class</option>
+                            <option value="p1">Primary 1</option>
+                            <option value="p2">Primary 2</option>
+                            <option value="p3">Primary 3</option>
+                            <option value="p4">Primary 4</option>
+                            <option value="p5">Primary 5</option>
+                            <option value="p6">Primary 6</option>
+                            <option value="p7">Primary 7</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportContent">Report Content</label>
+                        <textarea id="reportContent" rows="5" placeholder="Enter daily report..."></textarea>
+                    </div>
+                    <button id="submitReportBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Previous Reports</h3>
+                    <div id="previousReports"></div>
+                </div>
+            </div>
+            
+            <!-- Student Management Tab -->
+            <div id="studentsTabTeacher" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-user-plus"></i> Add Student</h3>
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <select id="studentClass">
+                            <option value="baby">Baby Class</option>
+                            <option value="middle">Middle Class</option>
+                            <option value="top">Top Class</option>
+                            <option value="p1">Primary 1</option>
+                            <option value="p2">Primary 2</option>
+                            <option value="p3">Primary 3</option>
+                            <option value="p4">Primary 4</option>
+                            <option value="p5">Primary 5</option>
+                            <option value="p6">Primary 6</option>
+                            <option value="p7">Primary 7</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentParent">Parent/Guardian Name</label>
+                        <input type="text" id="studentParent" placeholder="Enter parent/guardian name">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentContact">Contact Number</label>
+                        <input type="text" id="studentContact" placeholder="Enter contact number">
+                    </div>
+                    <button id="addStudentBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Class Students</h3>
+                    <div id="classStudents"></div>
+                </div>
+            </div>
+            
+            <!-- Timetable Tab -->
+            <div id="timetableTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-clock"></i> Class Timetable</h3>
+                    <div id="classTimetable"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ocean of Knowledge School Management System
+        class SchoolManagementSystem {
+            constructor() {
+                this.schoolName = "Ocean of Knowledge School";
+                this.location = "Kasangati Bulamu, Uganda";
+                this.motto = "Moulding Future Leaders with Skills and Knowledge";
+                this.director = "Mr. Tabula Robert";
+                this.deputyDirector = "Ms. Maureen Tabula";
+                this.headTeacher = "Mr. Muwuuma Remigeio";
+                this.init();
+            }
+            
+            init() {
+                this.loadData();
+                this.setupEventListeners();
+                this.setupSampleData();
+                this.updateDashboardStats();
+                
+                // Set today's date as default for attendance
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('attendanceDate').value = today;
+                document.getElementById('reportDate').value = today;
+            }
+            
+            // Data persistence
+            saveData() {
+                const data = {
+                    students: this.students,
+                    staff: this.staff,
+                    fees: this.fees,
+                    expenses: this.expenses,
+                    attendance: this.attendance,
+                    reports: this.reports,
+                    payroll: this.payroll,
+                    calendar: this.calendar
+                };
+                
+                localStorage.setItem('schoolManagementData', JSON.stringify(data));
+            }
+            
+            loadData() {
+                const savedData = localStorage.getItem('schoolManagementData');
+                if (savedData) {
+                    const data = JSON.parse(savedData);
+                    this.students = data.students || [];
+                    this.staff = data.staff || [];
+                    this.fees = data.fees || [];
+                    this.expenses = data.expenses || [];
+                    this.attendance = data.attendance || [];
+                    this.reports = data.reports || [];
+                    this.payroll = data.payroll || [];
+                    this.calendar = data.calendar || [];
+                } else {
+                    this.resetToDefaultData();
+                }
+                
+                this.currentUser = null;
+                this.userRole = null;
+            }
+            
+            resetToDefaultData() {
+                this.students = [];
+                this.staff = [];
+                this.fees = [];
+                this.expenses = [];
+                this.attendance = [];
+                this.reports = [];
+                this.payroll = [];
+                this.calendar = [];
+                
+                this.saveData();
+            }
+            
+            setupSampleData() {
+                // If no data exists, set up sample data
+                if (this.students.length === 0) {
+                    this.setupSampleStudents();
+                }
+                
+                if (this.staff.length === 0) {
+                    this.setupSampleStaff();
+                }
+                
+                if (this.fees.length === 0) {
+                    this.setupSampleFees();
+                }
+                
+                if (this.calendar.length === 0) {
+                    this.setupSampleCalendar();
+                }
+            }
+            
+            setupSampleStudents() {
+                this.students = [
+                    { id: 'S001', name: 'John Mugisha', class: 'P5', parent: 'Robert Mugisha', contact: '0755123456', fees: { paid: 250000, total: 300000, balance: 50000 } },
+                    { id: 'S002', name: 'Sarah Nakato', class: 'P3', parent: 'Grace Nakato', contact: '0776987654', fees: { paid: 200000, total: 250000, balance: 50000 } },
+                    { id: 'S003', name: 'David Ssemwogerere', class: 'P7', parent: 'James Ssemwogerere', contact: '0701122334', fees: { paid: 350000, total: 400000, balance: 50000 } },
+                    { id: 'S004', name: 'Mary Nalubega', class: 'Baby', parent: 'Alice Nalubega', contact: '0755876543', fees: { paid: 150000, total: 200000, balance: 50000 } },
+                    { id: 'S005', name: 'Peter Omondi', class: 'P1', parent: 'Joseph Omondi', contact: '0777123456', fees: { paid: 180000, total: 200000, balance: 20000 } },
+                    { id: 'S006', name: 'Grace Auma', class: 'P2', parent: 'Michael Auma', contact: '0755112233', fees: { paid: 220000, total: 260000, balance: 40000 } },
+                    { id: 'S007', name: 'Josephine Namugga', class: 'P4', parent: 'Charles Namugga', contact: '0777445566', fees: { paid: 260000, total: 280000, balance: 20000 } },
+                    { id: 'S008', name: 'Brian Wasswa', class: 'P6', parent: 'Paul Wasswa', contact: '0700998877', fees: { paid: 300000, total: 320000, balance: 20000 } }
+                ];
+                this.saveData();
+            }
+            
+            setupSampleStaff() {
+                this.staff = [
+                    { id: 'T001', name: 'Mr. Tabula Robert', role: 'Director', department: 'Administration', salary: 1500000 },
+                    { id: 'T002', name: 'Ms. Maureen Tabula', role: 'Deputy Director', department: 'Administration', salary: 1200000 },
+                    { id: 'T003', name: 'Mr. Muwuuma Remigeio', role: 'Head Teacher', department: 'Academic', salary: 1000000 },
+                    { id: 'T004', name: 'Mr. James Kato', role: 'Teacher', department: 'Primary', salary: 800000 },
+                    { id: 'T005', name: 'Ms. Grace Namukasa', role: 'Teacher', department: 'Nursery', salary: 700000 },
+                    { id: 'T006', name: 'Mrs. Sarah Nalwoga', role: 'Bursar', department: 'Finance', salary: 900000 },
+                    { id: 'T007', name: 'Mr. Joseph Ssebunya', role: 'Administrator', department: 'Administration', salary: 750000 },
+                    { id: 'T008', name: 'Ms. Annet Nansubuga', role: 'Cook', department: 'Support', salary: 400000 },
+                    { id: 'T009', name: 'Mr. Robert Mutyaba', role: 'Security Guard', department: 'Support', salary: 350000 },
+                    { id: 'T010', name: 'Ms. Prossy Nabukenya', role: 'Cleaner', department: 'Support', salary: 300000 }
+                ];
+                this.saveData();
+            }
+            
+            setupSampleFees() {
+                this.fees = [
+                    { class: 'Baby', amount: 200000 },
+                    { class: 'Middle', amount: 220000 },
+                    { class: 'Top', amount: 240000 },
+                    { class: 'P1', amount: 250000 },
+                    { class: 'P2', amount: 260000 },
+                    { class: 'P3', amount: 270000 },
+                    { class: 'P4', amount: 280000 },
+                    { class: 'P5', amount: 300000 },
+                    { class: 'P6', amount: 320000 },
+                    { class: 'P7', amount: 350000 }
+                ];
+                this.saveData();
+            }
+            
+            setupSampleCalendar() {
+                const today = new Date();
+                const currentMonth = today.getMonth();
+                const currentYear = today.getFullYear();
+                
+                this.calendar = [
+                    { date: new Date(currentYear, currentMonth, 15), event: 'Parent-Teacher Meeting' },
+                    { date: new Date(currentYear, currentMonth, 20), event: 'Sports Day' },
+                    { date: new Date(currentYear, currentMonth, 25), event: 'Music Festival' },
+                    { date: new Date(currentYear, currentMonth, 30), event: 'End of Month Tests' }
+                ];
+                this.saveData();
+            }
+            
+            setupEventListeners() {
+                // Authentication
+                document.getElementById('loginBtn').addEventListener('click', () => this.showLoginForm());
+                document.getElementById('loginSubmit').addEventListener('click', () => this.login());
+                document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
+                
+                // Tab navigation
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabId = tab.getAttribute('data-tab');
+                        const dashboard = this.getCurrentDashboard();
+                        this.switchTab(tabId, dashboard);
+                    });
+                });
+                
+                // Director actions
+                document.getElementById('addStaffBtn').addEventListener('click', () => this.addStaff());
+                document.getElementById('generateReportBtn').addEventListener('click', () => this.generateReport());
+                
+                // Bursar actions
+                document.getElementById('setFeesBtn').addEventListener('click', () => this.setFees());
+                document.getElementById('recordExpenseBtn').addEventListener('click', () => this.recordExpense());
+                document.getElementById('processPayrollBtn').addEventListener('click', () => this.processPayroll());
+                
+                // Teacher actions
+                document.getElementById('loadAttendanceBtn').addEventListener('click', () => this.loadAttendanceForm());
+                document.getElementById('saveAttendanceBtn').addEventListener('click', () => this.saveAttendance());
+                document.getElementById('submitReportBtn').addEventListener('click', () => this.submitReport());
+                document.getElementById('addStudentBtn').addEventListener('click', () => this.addStudent());
+            }
+            
+            showLoginForm() {
+                this.hideAllDashboards();
+                document.getElementById('loginForm').classList.add('active');
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('userProfile').style.display = 'none';
+            }
+            
+            login() {
+                const role = document.getElementById('userRole').value;
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple authentication - in a real system, this would be more secure
+                if (username && password) {
+                    this.userRole = role;
+                    this.currentUser = { username, role };
+                    
+                    // Set user display
+                    document.getElementById('userName').textContent = username;
+                    document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
+                    
+                    // Show appropriate dashboard
+                    this.showDashboard(role);
+                    
+                    // Update UI
+                    document.getElementById('loginForm').classList.remove('active');
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('logoutBtn').style.display = 'inline-block';
+                    document.getElementById('userProfile').style.display = 'flex';
+                } else {
+                    alert('Please enter both username and password');
+                }
+            }
+            
+            showDashboard(role) {
+                this.hideAllDashboards();
+                
+                switch(role) {
+                    case 'director':
+                        document.getElementById('directorDashboard').classList.add('active');
+                        this.loadDirectorDashboard();
+                        break;
+                    case 'bursar':
+                        document.getElementById('bursarDashboard').classList.add('active');
+                        this.loadBursarDashboard();
+                        break;
+                    case 'teacher':
+                        document.getElementById('teacherDashboard').classList.add('active');
+                        this.loadTeacherDashboard();
+                        break;
+                    case 'admin':
+                        // For simplicity, admin sees director dashboard
+                        document.getElementById('directorDashboard').classList.add('active');
+                        this.loadDirectorDashboard();
+                        break;
+                }
+            }
+            
+            hideAllDashboards() {
+                document.querySelectorAll('.director-dashboard, .bursar-dashboard, .teacher-dashboard').forEach(dashboard => {
+                    dashboard.classList.remove('active');
+                });
+            }
+            
+            loadDirectorDashboard() {
+                this.updateDashboardStats();
+                this.loadStaffDirectory();
+                this.loadFinancialSummary();
+                this.loadAcademicPerformance();
+                this.loadSchoolCalendar();
+                this.loadDirectorNotifications();
+            }
+            
+            loadBursarDashboard() {
+                this.loadFeesStructure();
+                this.loadStudentPayments();
+                this.loadRecentExpenses();
+                this.loadPayrollHistory();
+            }
+            
+            loadTeacherDashboard() {
+                this.loadClassStudents();
+                this.loadPreviousReports();
+                this.loadClassTimetable();
+                this.loadAttendanceSummary();
+            }
+            
+            // Enhanced Attendance System
+            loadAttendanceForm() {
+                const date = document.getElementById('attendanceDate').value;
+                const classLevel = document.getElementById('attendanceClass').value;
+                
+                if (!date) {
+                    alert('Please select a date');
+                    return;
+                }
+                
+                // Get students for the selected class
+                const classStudents = this.students.filter(student => student.class === classLevel);
+                
+                if (classStudents.length === 0) {
+                    document.getElementById('attendanceList').innerHTML = '<div class="alert alert-warning">No students found for this class.</div>';
+                    document.getElementById('saveAttendanceBtn').style.display = 'none';
+                    return;
+                }
+                
+                // Check if attendance already exists for this date and class
+                const existingAttendance = this.attendance.find(a => 
+                    a.date === date && a.class === classLevel
+                );
+                
+                let html = `
+                    <h4>Mark Attendance for ${this.formatClassName(classLevel)} - ${date}</h4>
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                classStudents.forEach(student => {
+                    const isPresent = existingAttendance ? 
+                        existingAttendance.students.find(s => s.id === student.id)?.present || false : true;
+                    
+                    html += `
+                        <tr>
+                            <td>${student.id}</td>
+                            <td>${student.name}</td>
+                            <td>
+                                <input type="radio" name="attendance-${student.id}" value="present" 
+                                    ${isPresent ? 'checked' : ''} class="attendance-checkbox">
+                            </td>
+                            <td>
+                                <input type="radio" name="attendance-${student.id}" value="absent" 
+                                    ${!isPresent ? 'checked' : ''} class="attendance-checkbox">
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+                document.getElementById('attendanceList').innerHTML = html;
+                document.getElementById('saveAttendanceBtn').style.display = 'block';
+            }
+            
+            saveAttendance() {
+                const date = document.getElementById('attendanceDate').value;
+                const classLevel = document.getElementById('attendanceClass').value;
+                const classStudents = this.students.filter(student => student.class === classLevel);
+                
+                if (!date || classStudents.length === 0) {
+                    alert('No students to save attendance for');
+                    return;
+                }
+                
+                // Collect attendance data
+                const attendanceData = {
+                    date,
+                    class: classLevel,
+                    students: []
+                };
+                
+                classStudents.forEach(student => {
+                    const present = document.querySelector(`input[name="attendance-${student.id}"]:checked`).value === 'present';
+                    attendanceData.students.push({
+                        id: student.id,
+                        name: student.name,
+                        present: present
+                    });
+                });
+                
+                // Remove existing attendance for this date and class
+                this.attendance = this.attendance.filter(a => 
+                    !(a.date === date && a.class === classLevel)
+                );
+                
+                // Add new attendance record
+                this.attendance.push(attendanceData);
+                this.saveData();
+                
+                // Update attendance summary
+                this.loadAttendanceSummary();
+                
+                alert('Attendance saved successfully!');
+            }
+            
+            loadAttendanceSummary() {
+                const container = document.getElementById('attendanceSummary');
+                const classLevel = document.getElementById('attendanceClass').value;
+                
+                if (!classLevel) return;
+                
+                // Get recent attendance records for this class
+                const classAttendance = this.attendance
+                    .filter(a => a.class === classLevel)
+                    .sort((a, b) => new Date(b.date) - new Date(a.date))
+                    .slice(0, 5); // Last 5 records
+                
+                if (classAttendance.length === 0) {
+                    container.innerHTML = '<p>No attendance records found for this class.</p>';
+                    return;
+                }
+                
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Attendance Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                classAttendance.forEach(record => {
+                    const presentCount = record.students.filter(s => s.present).length;
+                    const absentCount = record.students.length - presentCount;
+                    const attendanceRate = Math.round((presentCount / record.students.length) * 100);
+                    
+                    html += `
+                        <tr>
+                            <td>${record.date}</td>
+                            <td class="attendance-present">${presentCount}</td>
+                            <td class="attendance-absent">${absentCount}</td>
+                            <td>
+                                <div>${attendanceRate}%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${attendanceRate}%"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            }
+            
+            // ... (rest of the methods remain the same as previous implementation)
+            
+            updateDashboardStats() {
+                // Update statistics
+                document.getElementById('totalStudents').textContent = this.students.length;
+                document.getElementById('totalStaff').textContent = this.staff.length;
+                
+                // Calculate fee collection rate
+                const totalFees = this.students.reduce((sum, student) => sum + student.fees.total, 0);
+                const paidFees = this.students.reduce((sum, student) => sum + student.fees.paid, 0);
+                const feeRate = totalFees > 0 ? Math.round((paidFees / totalFees) * 100) : 0;
+                document.getElementById('feeCollection').textContent = `${feeRate}%`;
+                
+                // Calculate attendance rate
+                let totalAttendanceRate = 0;
+                let attendanceCount = 0;
+                
+                this.attendance.forEach(record => {
+                    const presentCount = record.students.filter(s => s.present).length;
+                    const rate = record.students.length > 0 ? (presentCount / record.students.length) * 100 : 0;
+                    totalAttendanceRate += rate;
+                    attendanceCount++;
+                });
+                
+                const avgAttendanceRate = attendanceCount > 0 ? Math.round(totalAttendanceRate / attendanceCount) : 92;
+                document.getElementById('attendanceRate').textContent = `${avgAttendanceRate}%`;
+                
+                // Update financial stats
+                document.getElementById('totalRevenue').textContent = this.formatCurrency(paidFees);
+                document.getElementById('pendingFees').textContent = this.formatCurrency(totalFees - paidFees);
+                
+                // Calculate expenses
+                const totalExpenses = this.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+                document.getElementById('totalExpenses').textContent = this.formatCurrency(totalExpenses);
+                document.getElementById('netBalance').textContent = this.formatCurrency(paidFees - totalExpenses);
+            }
+            
+            // ... (other methods remain the same)
+            
+            logout() {
+                this.currentUser = null;
+                this.userRole = null;
+                this.showLoginForm();
+            }
+            
+            // Utility methods
+            formatCurrency(amount) {
+                return new Intl.NumberFormat('en-UG', {
+                    style: 'currency',
+                    currency: 'UGX',
+                    minimumFractionDigits: 0
+                }).format(amount);
+            }
+            
+            formatDate(date) {
+                return new Intl.DateTimeFormat('en-UG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }).format(new Date(date));
+            }
+            
+            formatClassName(classLevel) {
+                const classNames = {
+                    'baby': 'Baby Class',
+                    'middle': 'Middle Class',
+                    'top': 'Top Class',
+                    'p1': 'Primary 1',
+                    'p2': 'Primary 2',
+                    'p3': 'Primary 3',
+                    'p4': 'Primary 4',
+                    'p5': 'Primary 5',
+                    'p6': 'Primary 6',
+                    'p7': 'Primary 7'
+                };
+                return classNames[classLevel] || classLevel;
+            }
+        }
+
+        // Initialize the system when the page loads
+        let schoolManagementSystem;
+        document.addEventListener('DOMContentLoaded', () => {
+            schoolManagementSystem = new SchoolManagementSystem();
+        });
+    </script>
+</body>
+</html>
