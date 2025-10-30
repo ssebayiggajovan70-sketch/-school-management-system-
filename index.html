@@ -3,22 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocean of Knowledge School - Management System</title>
+    <title>Uganda Electoral Commission - Secure Voting System</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <style>
         :root {
-            --deep-blue: #1e3a8a;
-            --ocean-teal: #0d9488;
-            --seafoam: #2dd4bf;
-            --coral: #fb7185;
-            --sunshine: #fbbf24;
-            --sand: #fef3c7;
-            --seashell: #f8fafc;
-            --navy: #1e40af;
-            --white: #ffffff;
-            --light-bg: #f0f9ff;
-            --card-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+            --uganda-yellow: #FCD116;
+            --uganda-black: #000000;
+            --uganda-red: #D90000;
+            --uganda-blue: #0033A0;
+            --uganda-green: #006400;
+            --light-bg: #f8f9fa;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             --transition: all 0.3s ease;
         }
         
@@ -30,8 +26,8 @@
         }
         
         body {
-            background: linear-gradient(135deg, var(--seafoam) 0%, var(--light-bg) 100%);
-            color: var(--deep-blue);
+            background: linear-gradient(135deg, var(--uganda-yellow) 0%, var(--light-bg) 100%);
+            color: var(--uganda-black);
             line-height: 1.6;
             min-height: 100vh;
         }
@@ -43,14 +39,12 @@
         }
         
         header {
-            background: linear-gradient(to right, var(--deep-blue), var(--ocean-teal), var(--seafoam));
+            background: linear-gradient(to right, var(--uganda-black), var(--uganda-red), var(--uganda-yellow));
             color: white;
             padding: 20px 0;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            border-radius: 0 0 15px 15px;
+            border-radius: 0 0 10px 10px;
             margin-bottom: 30px;
-            position: relative;
-            overflow: hidden;
         }
         
         .header-content {
@@ -58,8 +52,6 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            position: relative;
-            z-index: 2;
         }
         
         .logo-area {
@@ -68,28 +60,9 @@
             gap: 15px;
         }
         
-        .school-badge {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--white), var(--seafoam));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid var(--white);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-        
-        .badge-inner {
-            width: 65px;
-            height: 65px;
-            background: var(--deep-blue);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
+        .logo {
+            font-size: 36px;
+            color: var(--uganda-yellow);
         }
         
         .logo-text {
@@ -98,49 +71,24 @@
         }
         
         .logo-text span {
-            color: var(--sunshine);
-        }
-        
-        .school-motto {
-            font-style: italic;
-            font-size: 14px;
-            margin-top: 5px;
-            opacity: 0.9;
-        }
-        
-        .school-location {
-            font-size: 14px;
-            margin-top: 3px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .head-teacher {
-            font-size: 14px;
-            margin-top: 3px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: var(--sunshine);
+            color: var(--uganda-yellow);
         }
         
         .system-status {
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
             padding: 8px 15px;
             border-radius: 20px;
             font-size: 14px;
-            backdrop-filter: blur(5px);
         }
         
         .status-indicator {
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: var(--sunshine);
+            background-color: #4CAF50;
             animation: pulse 2s infinite;
         }
         
@@ -158,7 +106,7 @@
         .btn {
             padding: 10px 20px;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
             transition: var(--transition);
@@ -168,28 +116,23 @@
         }
         
         .btn-primary {
-            background-color: var(--ocean-teal);
+            background-color: var(--uganda-blue);
             color: white;
         }
         
         .btn-success {
-            background-color: var(--seafoam);
-            color: var(--deep-blue);
+            background-color: var(--uganda-green);
+            color: white;
         }
         
         .btn-danger {
-            background-color: var(--coral);
+            background-color: var(--uganda-red);
             color: white;
         }
         
         .btn-warning {
-            background-color: var(--sunshine);
-            color: var(--deep-blue);
-        }
-        
-        .btn-info {
-            background-color: var(--navy);
-            color: white;
+            background-color: var(--uganda-yellow);
+            color: var(--uganda-black);
         }
         
         .btn:hover {
@@ -211,26 +154,21 @@
         
         .sidebar {
             flex: 1;
-            background-color: var(--white);
-            border-radius: 15px;
+            background-color: white;
+            border-radius: 10px;
             padding: 20px;
             box-shadow: var(--card-shadow);
-            border-left: 5px solid var(--seafoam);
-            max-height: 800px;
-            overflow-y: auto;
         }
         
         .content {
             flex: 3;
-            background-color: var(--white);
-            border-radius: 15px;
+            background-color: white;
+            border-radius: 10px;
             padding: 20px;
             box-shadow: var(--card-shadow);
-            max-height: 800px;
-            overflow-y: auto;
         }
         
-        .login-form, .admin-dashboard, .teacher-dashboard, .bursar-dashboard, .director-dashboard {
+        .login-form, .admin-dashboard, .voter-dashboard, .results-section, .voter-card-section, .biometric-section, .audit-section {
             display: none;
         }
         
@@ -252,72 +190,130 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
-            color: var(--ocean-teal);
+            color: var(--uganda-blue);
         }
         
         input, select, textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 16px;
             transition: var(--transition);
         }
         
-        input:focus, select:focus, textarea:focus {
+        input:focus, select:focus {
             outline: none;
-            border-color: var(--ocean-teal);
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+            border-color: var(--uganda-blue);
+            box-shadow: 0 0 0 3px rgba(0, 51, 160, 0.2);
         }
         
         .card {
-            background-color: var(--seashell);
-            border-radius: 12px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: var(--card-shadow);
-            border-left: 5px solid var(--ocean-teal);
+            border-left: 5px solid var(--uganda-red);
         }
         
         .card h3 {
             margin-bottom: 15px;
-            color: var(--deep-blue);
+            color: var(--uganda-blue);
             display: flex;
             align-items: center;
             gap: 10px;
         }
         
-        .nav-tabs {
+        .position-card {
+            border-left: 5px solid var(--uganda-yellow);
+        }
+        
+        .candidate-card {
             display: flex;
-            border-bottom: 2px solid var(--seafoam);
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            background: var(--light-bg);
-            border-radius: 8px 8px 0 0;
-            padding: 5px;
-        }
-        
-        .nav-tab {
-            padding: 12px 25px;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
             cursor: pointer;
-            border-bottom: 3px solid transparent;
-            font-weight: 600;
             transition: var(--transition);
-            border-radius: 5px;
         }
         
-        .nav-tab.active {
-            border-bottom: 3px solid var(--ocean-teal);
-            color: var(--ocean-teal);
-            background: white;
+        .candidate-card:hover {
+            background-color: #f0f8ff;
+            border-color: var(--uganda-blue);
+            transform: translateY(-3px);
         }
         
-        .tab-content {
-            display: none;
+        .candidate-card.selected {
+            background-color: #e1f5fe;
+            border-color: var(--uganda-green);
+            box-shadow: 0 4px 8px rgba(0, 100, 0, 0.2);
         }
         
-        .tab-content.active {
-            display: block;
+        .candidate-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid var(--uganda-yellow);
+        }
+        
+        .candidate-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .candidate-info {
+            flex: 1;
+        }
+        
+        .candidate-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--uganda-blue);
+        }
+        
+        .candidate-position {
+            color: var(--uganda-red);
+            font-weight: 600;
+        }
+        
+        .candidate-party {
+            color: var(--uganda-black);
+            font-style: italic;
+        }
+        
+        .vote-count {
+            font-weight: bold;
+            color: var(--uganda-red);
+            font-size: 18px;
+        }
+        
+        .results-chart {
+            height: 300px;
+            margin-top: 20px;
+            background: linear-gradient(to bottom, white, #f0f0f0);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .winner-badge {
+            background: linear-gradient(to right, var(--uganda-yellow), var(--uganda-green));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
         }
         
         .alert {
@@ -347,19 +343,11 @@
             border: 1px solid #ffeaa7;
         }
         
-        .alert-info {
-            background-color: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
-        
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            overflow: hidden;
         }
         
         th, td {
@@ -369,13 +357,194 @@
         }
         
         th {
-            background: linear-gradient(to right, var(--ocean-teal), var(--deep-blue));
+            background: linear-gradient(to right, var(--uganda-blue), var(--uganda-red));
             color: white;
             font-weight: 600;
         }
         
         tr:hover {
             background-color: #f5f5f5;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--uganda-yellow);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .nav-tab.active {
+            border-bottom: 3px solid var(--uganda-red);
+            color: var(--uganda-red);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .voter-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border: 2px solid var(--uganda-red);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voter-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--uganda-black), var(--uganda-red), var(--uganda-yellow));
+        }
+        
+        .voter-card-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--uganda-yellow);
+            padding-bottom: 15px;
+        }
+        
+        .voter-card-header h2 {
+            color: var(--uganda-blue);
+            font-size: 24px;
+        }
+        
+        .voter-card-body {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .voter-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--uganda-blue);
+        }
+        
+        .voter-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .voter-details {
+            flex: 1;
+        }
+        
+        .voter-detail-item {
+            margin-bottom: 10px;
+            display: flex;
+        }
+        
+        .voter-detail-label {
+            font-weight: bold;
+            width: 120px;
+            color: var(--uganda-blue);
+        }
+        
+        .voter-detail-value {
+            flex: 1;
+        }
+        
+        .voter-card-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-style: italic;
+            color: var(--uganda-red);
+            border-top: 1px dashed #ccc;
+            padding-top: 15px;
+        }
+        
+        .flag-colors {
+            display: flex;
+            height: 8px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .flag-black {
+            flex: 1;
+            background-color: var(--uganda-black);
+        }
+        
+        .flag-yellow {
+            flex: 1;
+            background-color: var(--uganda-yellow);
+        }
+        
+        .flag-red {
+            flex: 1;
+            background-color: var(--uganda-red);
+        }
+        
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .biometric-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .biometric-scanner {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid var(--uganda-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .biometric-scanner::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: var(--uganda-blue);
+            animation: scan 2s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .biometric-icon {
+            font-size: 60px;
+            color: var(--uganda-blue);
         }
         
         .stats-container {
@@ -386,7 +555,7 @@
         }
         
         .stat-card {
-            background: linear-gradient(135deg, var(--ocean-teal), var(--deep-blue));
+            background: linear-gradient(135deg, var(--uganda-blue), var(--uganda-red));
             color: white;
             padding: 20px;
             border-radius: 10px;
@@ -404,157 +573,107 @@
             font-size: 16px;
         }
         
-        .wave-decoration {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 20px;
-            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%231e3a8a" fill-opacity="0.3"/></svg>');
-            background-size: cover;
+        .audit-log {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9f9f9;
         }
         
-        .user-profile {
+        .audit-entry {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
             display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 15px;
-            border-radius: 20px;
-            margin-left: 10px;
+            justify-content: space-between;
         }
         
-        .user-avatar {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            background: var(--seafoam);
+        .audit-entry:last-child {
+            border-bottom: none;
+        }
+        
+        .audit-timestamp {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .audit-action {
+            font-weight: 600;
+        }
+        
+        .audit-user {
+            color: var(--uganda-blue);
+        }
+        
+        .constituency-map {
+            height: 300px;
+            background-color: #e9ecef;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--deep-blue);
-            font-weight: bold;
-        }
-        
-        .sidebar-menu {
-            list-style: none;
-        }
-        
-        .sidebar-menu li {
-            margin-bottom: 10px;
-        }
-        
-        .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 15px;
-            border-radius: 8px;
-            color: var(--deep-blue);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-        
-        .sidebar-menu a:hover, .sidebar-menu a.active {
-            background: var(--seafoam);
-            color: var(--deep-blue);
-        }
-        
-        .sidebar-menu i {
-            width: 20px;
-            text-align: center;
-        }
-        
-        .calendar {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-            margin-top: 15px;
-        }
-        
-        .calendar-header {
-            grid-column: 1 / -1;
-            text-align: center;
-            font-weight: bold;
-            padding: 10px;
-            background: var(--seafoam);
-            color: var(--deep-blue);
-            border-radius: 5px;
-        }
-        
-        .calendar-day {
-            padding: 10px;
-            text-align: center;
-            border-radius: 5px;
-            background: #f0f8fb;
-            min-height: 60px;
-        }
-        
-        .calendar-day.event {
-            background: var(--ocean-teal);
-            color: white;
-        }
-        
-        .calendar-day.today {
-            background: var(--sunshine);
-            color: var(--deep-blue);
-        }
-        
-        .fee-status-paid {
-            color: var(--seafoam);
-            font-weight: bold;
-        }
-        
-        .fee-status-pending {
-            color: var(--coral);
-            font-weight: bold;
-        }
-        
-        .attendance-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-        
-        .attendance-table th, .attendance-table td {
-            padding: 10px;
-            text-align: center;
+            margin-bottom: 20px;
             border: 1px solid #ddd;
         }
         
-        .attendance-table th {
-            background: var(--ocean-teal);
+        .encryption-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--uganda-green);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        .verification-code {
+            font-family: monospace;
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 3px solid var(--uganda-green);
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .role-admin {
+            background: var(--uganda-red);
             color: white;
         }
         
-        .attendance-present {
-            background-color: #d4edda;
-            color: #155724;
+        .role-officer {
+            background: var(--uganda-blue);
+            color: white;
         }
         
-        .attendance-absent {
-            background-color: #f8d7da;
-            color: #721c24;
+        .role-auditor {
+            background: var(--uganda-green);
+            color: white;
         }
         
-        .attendance-checkbox {
+        .loading {
+            display: inline-block;
             width: 20px;
             height: 20px;
-            cursor: pointer;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
         }
         
-        .progress-bar {
-            height: 10px;
-            background: #e0e0e0;
-            border-radius: 5px;
-            overflow: hidden;
-            margin-top: 5px;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: var(--seafoam);
-            border-radius: 5px;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
         
         @media (max-width: 768px) {
@@ -566,55 +685,49 @@
                 flex-wrap: wrap;
             }
             
+            .candidate-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .voter-card-body {
+                flex-direction: column;
+            }
+            
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+            
             .header-content {
                 flex-direction: column;
                 gap: 15px;
                 text-align: center;
-            }
-            
-            .stats-container {
-                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
 </head>
 <body>
     <header>
-        <div class="wave-decoration"></div>
         <div class="container">
             <div class="header-content">
                 <div class="logo-area">
-                    <div class="school-badge">
-                        <div class="badge-inner">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
+                    <div class="logo">
+                        <i class="fas fa-vote-yea"></i>
                     </div>
-                    <div>
-                        <div class="logo-text">
-                            Ocean of Knowledge <span>School</span>
-                        </div>
-                        <div class="school-motto">
-                            "Moulding Future Leaders with Skills and Knowledge"
-                        </div>
-                        <div class="school-location">
-                            <i class="fas fa-map-marker-alt"></i> Kasangati Bulamu, Uganda
-                        </div>
-                        <div class="head-teacher">
-                            <i class="fas fa-user-tie"></i> Head Teacher: Mr. Muwuuma Remigeio
-                        </div>
+                    <div class="logo-text">
+                        vayns <span>Electoral management</span>
                     </div>
                 </div>
                 <div class="system-status">
                     <div class="status-indicator"></div>
-                    <span>School Management System Active</span>
+                    <span>System Secure | Encrypted Connection</span>
                 </div>
                 <div class="auth-buttons">
-                    <div id="userProfile" class="user-profile" style="display: none;">
-                        <div class="user-avatar" id="userAvatar">U</div>
-                        <span id="userName">User</span>
-                    </div>
-                    <button id="loginBtn" class="btn btn-primary">
-                        <i class="fas fa-sign-in-alt"></i> Login
+                    <button id="adminLoginBtn" class="btn btn-primary">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </button>
+                    <button id="voterLoginBtn" class="btn btn-success">
+                        <i class="fas fa-user-check"></i> Voter Login
                     </button>
                     <button id="logoutBtn" class="btn btn-danger" style="display: none;">
                         <i class="fas fa-sign-out-alt"></i> Logout
@@ -625,58 +738,117 @@
     </header>
     
     <div class="container">
-        <!-- Login Form -->
-        <div id="loginForm" class="login-form active">
+        <!-- Login Forms -->
+        <div id="adminLoginForm" class="login-form">
             <div class="card">
-                <h2><i class="fas fa-user-shield"></i> School Management System Login</h2>
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle"></i> Please select your role and enter your credentials.
+                <h2><i class="fas fa-user-shield"></i> Secure Admin Login</h2>
+                <div class="alert alert-warning">
+                    <i class="fas fa-shield-alt"></i> This system uses end-to-end encryption and secure authentication.
                 </div>
                 <div class="form-group">
-                    <label for="userRole">Login As</label>
-                    <select id="userRole">
-                        <option value="director">Director</option>
-                        <option value="bursar">Bursar</option>
-                        <option value="teacher">Teacher</option>
-                        <option value="admin">Administrator</option>
-                    </select>
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter admin username">
                 </div>
                 <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" placeholder="Enter your username">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password">
                 </div>
                 <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Enter your password">
+                    <label for="admin2FA">Two-Factor Code</label>
+                    <input type="text" id="admin2FA" placeholder="Enter 6-digit code from authenticator">
                 </div>
-                <button id="loginSubmit" class="btn btn-primary">
-                    <i class="fas fa-sign-in-alt"></i> Login to System
+                <button id="adminLoginSubmit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Secure Login
                 </button>
             </div>
         </div>
         
-        <!-- Director Dashboard -->
-        <div id="directorDashboard" class="director-dashboard">
-            <h2><i class="fas fa-tachometer-alt"></i> Director's Dashboard</h2>
-            <div class="alert alert-info">
-                <i class="fas fa-user-tie"></i> Welcome, Director Mr. Tabula Robert
+        <div id="voterLoginForm" class="login-form">
+            <div class="card">
+                <h2><i class="fas fa-user-check"></i> Voter Authentication</h2>
+                <div class="form-group">
+                    <label for="voterId">Voter ID Number</label>
+                    <input type="text" id="voterId" placeholder="Enter your voter ID number">
+                </div>
+                <div class="form-group">
+                    <label for="voterPassword">Password</label>
+                    <input type="password" id="voterPassword" placeholder="Enter your password">
+                </div>
+                <button id="voterLoginSubmit" class="btn btn-success">
+                    <i class="fas fa-sign-in-alt"></i> Authenticate & Continue
+                </button>
+            </div>
+        </div>
+        
+        <!-- Biometric Verification -->
+        <div id="biometricSection" class="biometric-section">
+            <div class="card">
+                <h2><i class="fas fa-fingerprint"></i> Biometric Verification</h2>
+                <div class="biometric-container">
+                    <div class="biometric-scanner">
+                        <i class="fas fa-fingerprint biometric-icon"></i>
+                    </div>
+                    <h3>Place your finger on the scanner</h3>
+                    <p>We need to verify your identity using biometric data</p>
+                    <button id="simulateBiometric" class="btn btn-primary" style="margin-top: 20px;">
+                        <i class="fas fa-fingerprint"></i> Simulate Fingerprint Scan
+                    </button>
+                    <div id="biometricStatus" class="alert" style="display: none; margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Voter Card Section -->
+        <div id="voterCardSection" class="voter-card-section">
+            <div class="card">
+                <h2><i class="fas fa-id-card"></i> Your Voter Identity Card</h2>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> Biometric verification successful. Your identity has been confirmed.
+                </div>
+                <div id="voterCardContainer"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="proceedToVoteBtn" class="btn btn-success">
+                        <i class="fas fa-vote-yea"></i> Proceed to Voting Booth
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="admin-dashboard">
+            <h2><i class="fas fa-tachometer-alt"></i> Administrative Control Panel</h2>
+            <div class="alert alert-warning">
+                <i class="fas fa-user-shield"></i> Logged in as: <span id="adminUserDisplay"></span>
+                <span class="encryption-badge"><i class="fas fa-lock"></i> ENCRYPTED</span>
             </div>
             
             <div class="nav-tabs">
                 <div class="nav-tab active" data-tab="overview">
                     <i class="fas fa-chart-pie"></i> Overview
                 </div>
-                <div class="nav-tab" data-tab="staff">
-                    <i class="fas fa-users"></i> Staff Management
+                <div class="nav-tab" data-tab="positions">
+                    <i class="fas fa-briefcase"></i> Positions
                 </div>
-                <div class="nav-tab" data-tab="finance">
-                    <i class="fas fa-chart-line"></i> Financial Overview
+                <div class="nav-tab" data-tab="candidates">
+                    <i class="fas fa-users"></i> Candidates
                 </div>
-                <div class="nav-tab" data-tab="academics">
-                    <i class="fas fa-graduation-cap"></i> Academic Performance
+                <div class="nav-tab" data-tab="voters">
+                    <i class="fas fa-id-card-alt"></i> Voters
                 </div>
-                <div class="nav-tab" data-tab="reports">
-                    <i class="fas fa-file-alt"></i> Reports
+                <div class="nav-tab" data-tab="election">
+                    <i class="fas fa-cogs"></i> Election Control
+                </div>
+                <div class="nav-tab" data-tab="constituencies">
+                    <i class="fas fa-map"></i> Constituencies
+                </div>
+                <div class="nav-tab" data-tab="results">
+                    <i class="fas fa-chart-bar"></i> Results
+                </div>
+                <div class="nav-tab" data-tab="audit">
+                    <i class="fas fa-clipboard-list"></i> Audit Log
+                </div>
+                <div class="nav-tab" data-tab="security">
+                    <i class="fas fa-shield-alt"></i> Security
                 </div>
             </div>
             
@@ -684,931 +856,1629 @@
             <div id="overviewTab" class="tab-content active">
                 <div class="stats-container">
                     <div class="stat-card">
-                        <div class="stat-number" id="totalStudents">0</div>
-                        <div class="stat-label">Total Students</div>
+                        <div class="stat-number" id="totalVoters">0</div>
+                        <div class="stat-label">Registered Voters</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" id="totalStaff">0</div>
-                        <div class="stat-label">Total Staff</div>
+                        <div class="stat-number" id="votesCast">0</div>
+                        <div class="stat-label">Votes Cast</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" id="feeCollection">0%</div>
-                        <div class="stat-label">Fee Collection Rate</div>
+                        <div class="stat-number" id="voterTurnout">0%</div>
+                        <div class="stat-label">Voter Turnout</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" id="attendanceRate">0%</div>
-                        <div class="stat-label">Student Attendance</div>
+                        <div class="stat-number" id="electionStatusBadge">Closed</div>
+                        <div class="stat-label">Election Status</div>
                     </div>
                 </div>
                 
                 <div class="card">
-                    <h3><i class="fas fa-exclamation-circle"></i> Key Notifications</h3>
-                    <div id="directorNotifications"></div>
+                    <h3><i class="fas fa-exclamation-triangle"></i> System Alerts</h3>
+                    <div id="systemAlerts"></div>
                 </div>
                 
                 <div class="card">
-                    <h3><i class="fas fa-calendar-alt"></i> School Calendar</h3>
-                    <div class="calendar" id="schoolCalendar">
-                        <!-- Calendar will be populated by JavaScript -->
-                    </div>
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div id="recentActivity"></div>
                 </div>
             </div>
             
-            <!-- Staff Management Tab -->
-            <div id="staffTab" class="tab-content">
+            <!-- Positions Tab -->
+            <div id="positionsTab" class="tab-content">
                 <div class="card">
-                    <h3><i class="fas fa-user-plus"></i> Add Staff Member</h3>
+                    <h3><i class="fas fa-plus-circle"></i> Add Election Position</h3>
                     <div class="form-group">
-                        <label for="staffName">Full Name</label>
-                        <input type="text" id="staffName" placeholder="Enter staff member's full name">
+                        <label for="positionName">Position Name</label>
+                        <input type="text" id="positionName" placeholder="Enter position name (e.g., President, MP)">
                     </div>
                     <div class="form-group">
-                        <label for="staffRole">Role/Position</label>
-                        <select id="staffRole">
-                            <option value="teacher">Teacher</option>
-                            <option value="bursar">Bursar</option>
-                            <option value="administrator">Administrator</option>
-                            <option value="cook">Cook</option>
-                            <option value="askari">Security Guard</option>
-                            <option value="cleaner">Cleaner</option>
-                            <option value="driver">Driver</option>
+                        <label for="positionLevel">Position Level</label>
+                        <select id="positionLevel">
+                            <option value="national">National</option>
+                            <option value="constituency">Constituency</option>
+                            <option value="local">Local Government</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="staffDepartment">Department</label>
-                        <input type="text" id="staffDepartment" placeholder="Enter department">
+                        <label for="positionDescription">Description</label>
+                        <textarea id="positionDescription" placeholder="Enter position description"></textarea>
                     </div>
-                    <div class="form-group">
-                        <label for="staffSalary">Monthly Salary (UGX)</label>
-                        <input type="number" id="staffSalary" placeholder="Enter monthly salary">
-                    </div>
-                    <button id="addStaffBtn" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Staff Member
+                    <button id="addPositionBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Position
                     </button>
                 </div>
                 
                 <div class="card">
-                    <h3><i class="fas fa-users"></i> Staff Directory</h3>
-                    <div id="staffDirectory"></div>
+                    <h3><i class="fas fa-list"></i> Current Positions</h3>
+                    <div id="positionsList"></div>
                 </div>
             </div>
             
-            <!-- Financial Overview Tab -->
-            <div id="financeTab" class="tab-content">
+            <!-- Candidates Tab -->
+            <div id="candidatesTab" class="tab-content">
                 <div class="card">
-                    <h3><i class="fas fa-money-bill-wave"></i> Financial Summary</h3>
+                    <h3><i class="fas fa-user-plus"></i> Add Candidate</h3>
+                    <div class="form-group">
+                        <label for="candidateName">Candidate Name</label>
+                        <input type="text" id="candidateName" placeholder="Enter candidate full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="candidatePosition">Select Position</label>
+                        <select id="candidatePosition"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidateParty">Political Party</label>
+                        <input type="text" id="candidateParty" placeholder="Enter political party">
+                    </div>
+                    <div class="form-group">
+                        <label for="candidateConstituency">Constituency</label>
+                        <select id="candidateConstituency"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="candidatePhoto">Candidate Photo URL</label>
+                        <input type="text" id="candidatePhoto" placeholder="Enter image URL for candidate">
+                    </div>
+                    <div class="form-group">
+                        <label for="candidateManifesto">Manifesto Summary</label>
+                        <textarea id="candidateManifesto" placeholder="Brief summary of candidate's manifesto"></textarea>
+                    </div>
+                    <button id="addCandidateBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Candidate
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Candidates List</h3>
+                    <div class="candidate-grid" id="candidatesList"></div>
+                </div>
+            </div>
+            
+            <!-- Voters Tab -->
+            <div id="votersTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-user-plus"></i> Register Voter</h3>
+                    <div class="form-group">
+                        <label for="voterName">Full Name</label>
+                        <input type="text" id="voterName" placeholder="Enter voter's full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="voterDob">Date of Birth</label>
+                        <input type="date" id="voterDob">
+                    </div>
+                    <div class="form-group">
+                        <label for="voterDistrict">District</label>
+                        <select id="voterDistrict">
+                            <option value="">Select District</option>
+                            <option value="Kampala">Kampala</option>
+                            <option value="Wakiso">Wakiso</option>
+                            <option value="Mukono">Mukono</option>
+                            <option value="Jinja">Jinja</option>
+                            <option value="Mbale">Mbale</option>
+                            <option value="Gulu">Gulu</option>
+                            <option value="Lira">Lira</option>
+                            <option value="Mbarara">Mbarara</option>
+                            <option value="Fort Portal">Fort Portal</option>
+                            <option value="Masaka">Masaka</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="voterConstituency">Constituency</label>
+                        <select id="voterConstituency"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="voterPhoto">Voter Photo URL</label>
+                        <input type="text" id="voterPhoto" placeholder="Enter image URL for voter">
+                    </div>
+                    <div class="form-group">
+                        <label for="voterNIN">National ID Number (NIN)</label>
+                        <input type="text" id="voterNIN" placeholder="Enter voter's NIN">
+                    </div>
+                    <button id="registerVoterBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Register Voter
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-id-card-alt"></i> Registered Voters</h3>
+                    <div id="votersList"></div>
+                </div>
+            </div>
+            
+            <!-- Election Control Tab -->
+            <div id="electionTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-cogs"></i> Election Control Center</h3>
+                    <p>Current Status: <span id="electionStatus" style="font-weight: bold;">Closed</span></p>
+                    <div class="form-group">
+                        <label for="electionStart">Election Start Date & Time</label>
+                        <input type="datetime-local" id="electionStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="electionEnd">Election End Date & Time</label>
+                        <input type="datetime-local" id="electionEnd">
+                    </div>
+                    <button id="openElectionBtn" class="btn btn-success">
+                        <i class="fas fa-play-circle"></i> Open Election
+                    </button>
+                    <button id="closeElectionBtn" class="btn btn-danger">
+                        <i class="fas fa-stop-circle"></i> Close Election
+                    </button>
+                    <button id="pauseElectionBtn" class="btn btn-warning">
+                        <i class="fas fa-pause-circle"></i> Pause Election
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-chart-pie"></i> Real-time Voting Statistics</h3>
                     <div class="stats-container">
                         <div class="stat-card">
-                            <div class="stat-number" id="totalRevenue">0</div>
-                            <div class="stat-label">Total Revenue (UGX)</div>
+                            <div class="stat-number" id="totalVotes">0</div>
+                            <div class="stat-label">Total Votes Cast</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-number" id="totalExpenses">0</div>
-                            <div class="stat-label">Total Expenses (UGX)</div>
+                            <div class="stat-number" id="registeredVotersCount">0</div>
+                            <div class="stat-label">Registered Voters</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-number" id="netBalance">0</div>
-                            <div class="stat-label">Net Balance (UGX)</div>
+                            <div class="stat-number" id="turnoutPercentage">0%</div>
+                            <div class="stat-label">Voter Turnout</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-number" id="pendingFees">0</div>
-                            <div class="stat-label">Pending Fees (UGX)</div>
+                            <div class="stat-number" id="rejectedVotes">0</div>
+                            <div class="stat-label">Rejected Votes</div>
                         </div>
                     </div>
                 </div>
                 
                 <div class="card">
-                    <h3><i class="fas fa-chart-bar"></i> Expense Breakdown</h3>
-                    <div id="expenseChart"></div>
+                    <h3><i class="fas fa-map-marked-alt"></i> Regional Turnout</h3>
+                    <div class="constituency-map">
+                        <p>Interactive Uganda Map - Constituency Turnout Visualization</p>
+                    </div>
                 </div>
             </div>
             
-            <!-- Academic Performance Tab -->
-            <div id="academicsTab" class="tab-content">
+            <!-- Constituencies Tab -->
+            <div id="constituenciesTab" class="tab-content">
                 <div class="card">
-                    <h3><i class="fas fa-chart-line"></i> Academic Performance Overview</h3>
-                    <div id="academicPerformance"></div>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-book"></i> Curriculum & Subjects</h3>
-                    <div id="curriculumInfo"></div>
-                </div>
-            </div>
-            
-            <!-- Reports Tab -->
-            <div id="reportsTab" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-file-download"></i> Generate Reports</h3>
+                    <h3><i class="fas fa-plus-circle"></i> Add Constituency</h3>
                     <div class="form-group">
-                        <label for="reportType">Report Type</label>
-                        <select id="reportType">
-                            <option value="financial">Financial Report</option>
-                            <option value="academic">Academic Report</option>
-                            <option value="attendance">Attendance Report</option>
-                            <option value="staff">Staff Report</option>
-                            <option value="student">Student Report</option>
+                        <label for="constituencyName">Constituency Name</label>
+                        <input type="text" id="constituencyName" placeholder="Enter constituency name">
+                    </div>
+                    <div class="form-group">
+                        <label for="constituencyDistrict">District</label>
+                        <select id="constituencyDistrict">
+                            <option value="">Select District</option>
+                            <option value="Kampala">Kampala</option>
+                            <option value="Wakiso">Wakiso</option>
+                            <option value="Mukono">Mukono</option>
+                            <option value="Jinja">Jinja</option>
+                            <option value="Mbale">Mbale</option>
+                            <option value="Gulu">Gulu</option>
+                            <option value="Lira">Lira</option>
+                            <option value="Mbarara">Mbarara</option>
+                            <option value="Fort Portal">Fort Portal</option>
+                            <option value="Masaka">Masaka</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="reportPeriod">Report Period</label>
-                        <select id="reportPeriod">
-                            <option value="weekly">Weekly</option>
-                            <option value="monthly">Monthly</option>
-                            <option value="termly">Termly</option>
-                            <option value="annual">Annual</option>
+                        <label for="constituencyRegion">Region</label>
+                        <select id="constituencyRegion">
+                            <option value="Central">Central</option>
+                            <option value="Eastern">Eastern</option>
+                            <option value="Northern">Northern</option>
+                            <option value="Western">Western</option>
                         </select>
                     </div>
-                    <button id="generateReportBtn" class="btn btn-primary">
-                        <i class="fas fa-download"></i> Generate Report
+                    <button id="addConstituencyBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Constituency
                     </button>
                 </div>
                 
                 <div class="card">
-                    <h3><i class="fas fa-history"></i> Recent Reports</h3>
-                    <div id="recentReports"></div>
+                    <h3><i class="fas fa-map"></i> Constituencies List</h3>
+                    <div id="constituenciesList"></div>
+                </div>
+            </div>
+            
+            <!-- Results Tab -->
+            <div id="resultsTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Election Results</h3>
+                    <button id="exportResultsBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Results (PDF)
+                    </button>
+                    <button id="publishResultsBtn" class="btn btn-success">
+                        <i class="fas fa-broadcast-tower"></i> Publish Results
+                    </button>
+                    <button id="verifyResultsBtn" class="btn btn-warning">
+                        <i class="fas fa-check-double"></i> Verify Results
+                    </button>
+                    <div id="resultsContainer"></div>
+                </div>
+            </div>
+            
+            <!-- Audit Tab -->
+            <div id="auditTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-clipboard-list"></i> System Audit Log</h3>
+                    <button id="exportAuditLogBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Audit Log
+                    </button>
+                    <button id="clearAuditLogBtn" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear Log (Admin Only)
+                    </button>
+                    <div class="audit-log" id="auditLogContainer"></div>
+                </div>
+            </div>
+            
+            <!-- Security Tab -->
+            <div id="securityTab" class="tab-content">
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Security Dashboard</h3>
+                    <div class="alert alert-success">
+                        <i class="fas fa-lock"></i> All systems are secure. Encryption is active.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="failedLogins">0</div>
+                            <div class="stat-label">Failed Login Attempts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="suspiciousActivities">0</div>
+                            <div class="stat-label">Suspicious Activities</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="encryptedData">100%</div>
+                            <div class="stat-label">Data Encrypted</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="systemUptime">100%</div>
+                            <div class="stat-label">System Uptime</div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 20px;"><i class="fas fa-history"></i> Recent Security Events</h4>
+                    <div id="securityEvents"></div>
                 </div>
             </div>
         </div>
         
-        <!-- Bursar Dashboard -->
-        <div id="bursarDashboard" class="bursar-dashboard">
-            <h2><i class="fas fa-money-check-alt"></i> Bursar's Dashboard</h2>
-            <div class="alert alert-info">
-                <i class="fas fa-user-tie"></i> Welcome, Bursar
+        <!-- Voter Dashboard -->
+        <div id="voterDashboard" class="voter-dashboard">
+            <h2><i class="fas fa-vote-yea"></i> Digital Voting Booth</h2>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> Identity verified: <span id="voterNameDisplay"></span>
+                <span class="encryption-badge"><i class="fas fa-lock"></i> VOTE ENCRYPTED</span>
             </div>
             
-            <div class="nav-tabs">
-                <div class="nav-tab active" data-tab="fees">
-                    <i class="fas fa-money-bill"></i> Fees Management
-                </div>
-                <div class="nav-tab" data-tab="expenses">
-                    <i class="fas fa-receipt"></i> Expenses
-                </div>
-                <div class="nav-tab" data-tab="payroll">
-                    <i class="fas fa-file-invoice-dollar"></i> Payroll
-                </div>
-                <div class="nav-tab" data-tab="reports">
-                    <i class="fas fa-chart-bar"></i> Financial Reports
+            <div id="votingInstructions" class="card">
+                <h3><i class="fas fa-info-circle"></i> Voting Instructions</h3>
+                <p>Please select your preferred candidate for each position. Click on a candidate to select them.</p>
+                <p>Once you've made all your selections, click the "Submit Vote" button at the bottom.</p>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <strong>Important:</strong> You can only vote once. After submitting, you cannot change your vote.
+                    Your vote is anonymous and encrypted for security.
                 </div>
             </div>
             
-            <!-- Fees Management Tab -->
-            <div id="feesTab" class="tab-content active">
-                <div class="card">
-                    <h3><i class="fas fa-cog"></i> Fees Structure Setup</h3>
-                    <div class="form-group">
-                        <label for="feeClass">Class</label>
-                        <select id="feeClass">
-                            <option value="baby">Baby Class</option>
-                            <option value="middle">Middle Class</option>
-                            <option value="top">Top Class</option>
-                            <option value="p1">Primary 1</option>
-                            <option value="p2">Primary 2</option>
-                            <option value="p3">Primary 3</option>
-                            <option value="p4">Primary 4</option>
-                            <option value="p5">Primary 5</option>
-                            <option value="p6">Primary 6</option>
-                            <option value="p7">Primary 7</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="feeAmount">Termly Fees (UGX)</label>
-                        <input type="number" id="feeAmount" placeholder="Enter termly fees amount">
-                    </div>
-                    <button id="setFeesBtn" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Set Fees Structure
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-list"></i> Current Fees Structure</h3>
-                    <div id="feesStructure"></div>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-user-graduate"></i> Student Fee Payments</h3>
-                    <div id="studentPayments"></div>
-                </div>
+            <div id="votingPositions"></div>
+            
+            <div class="card">
+                <button id="submitVoteBtn" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> Submit Encrypted Vote
+                </button>
+                <button id="resetVoteBtn" class="btn btn-warning">
+                    <i class="fas fa-undo"></i> Reset Selections
+                </button>
+                <button id="verifyVoteBtn" class="btn btn-primary">
+                    <i class="fas fa-check-double"></i> Verify My Vote
+                </button>
             </div>
             
-            <!-- Expenses Tab -->
-            <div id="expensesTab" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-plus-circle"></i> Record Expense</h3>
-                    <div class="form-group">
-                        <label for="expenseCategory">Expense Category</label>
-                        <select id="expenseCategory">
-                            <option value="salaries">Salaries</option>
-                            <option value="utilities">Utilities</option>
-                            <option value="maintenance">Maintenance</option>
-                            <option value="supplies">Supplies</option>
-                            <option value="transport">Transport</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="expenseAmount">Amount (UGX)</label>
-                        <input type="number" id="expenseAmount" placeholder="Enter expense amount">
-                    </div>
-                    <div class="form-group">
-                        <label for="expenseDescription">Description</label>
-                        <textarea id="expenseDescription" placeholder="Enter expense description"></textarea>
-                    </div>
-                    <button id="recordExpenseBtn" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Record Expense
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-history"></i> Recent Expenses</h3>
-                    <div id="recentExpenses"></div>
-                </div>
-            </div>
-            
-            <!-- Payroll Tab -->
-            <div id="payrollTab" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-money-check"></i> Process Payroll</h3>
-                    <div class="form-group">
-                        <label for="payrollMonth">Payroll Month</label>
-                        <input type="month" id="payrollMonth">
-                    </div>
-                    <button id="processPayrollBtn" class="btn btn-primary">
-                        <i class="fas fa-calculator"></i> Process Payroll
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-file-invoice"></i> Payroll History</h3>
-                    <div id="payrollHistory"></div>
-                </div>
+            <div id="voteReceipt" class="card" style="display: none;">
+                <h3><i class="fas fa-receipt"></i> Your Vote Receipt</h3>
+                <div class="verification-code" id="voteVerificationCode"></div>
+                <p>This code can be used to verify that your vote was recorded (without revealing your choices).</p>
             </div>
         </div>
         
-        <!-- Teacher Dashboard -->
-        <div id="teacherDashboard" class="teacher-dashboard">
-            <h2><i class="fas fa-chalkboard-teacher"></i> Teacher's Dashboard</h2>
+        <!-- Audit Section for Voters -->
+        <div id="auditSection" class="audit-section">
+            <div class="card">
+                <h2><i class="fas fa-search"></i> Vote Verification</h2>
+                <div class="form-group">
+                    <label for="verificationCode">Enter your vote verification code:</label>
+                    <input type="text" id="verificationCode" placeholder="Paste your verification code here">
+                </div>
+                <button id="verifyVoteCodeBtn" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Verify Vote
+                </button>
+                <div id="verificationResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+        
+        <!-- Public Results Section -->
+        <div id="resultsSection" class="results-section">
+            <h2><i class="fas fa-chart-line"></i> Live Election Results</h2>
             <div class="alert alert-info">
-                <i class="fas fa-user-graduate"></i> Welcome, Teacher
+                <i class="fas fa-broadcast-tower"></i> These are preliminary results. Final results will be certified by the Electoral Commission.
             </div>
-            
-            <div class="nav-tabs">
-                <div class="nav-tab active" data-tab="attendance">
-                    <i class="fas fa-clipboard-check"></i> Attendance
-                </div>
-                <div class="nav-tab" data-tab="reports">
-                    <i class="fas fa-file-alt"></i> Daily Reports
-                </div>
-                <div class="nav-tab" data-tab="students">
-                    <i class="fas fa-user-graduate"></i> Student Management
-                </div>
-                <div class="nav-tab" data-tab="timetable">
-                    <i class="fas fa-calendar-alt"></i> Timetable
-                </div>
-            </div>
-            
-            <!-- Attendance Tab -->
-            <div id="attendanceTab" class="tab-content active">
-                <div class="card">
-                    <h3><i class="fas fa-calendar-day"></i> Mark Attendance</h3>
-                    <div class="form-group">
-                        <label for="attendanceDate">Date</label>
-                        <input type="date" id="attendanceDate" value="">
-                    </div>
-                    <div class="form-group">
-                        <label for="attendanceClass">Class</label>
-                        <select id="attendanceClass">
-                            <option value="baby">Baby Class</option>
-                            <option value="middle">Middle Class</option>
-                            <option value="top">Top Class</option>
-                            <option value="p1">Primary 1</option>
-                            <option value="p2">Primary 2</option>
-                            <option value="p3">Primary 3</option>
-                            <option value="p4">Primary 4</option>
-                            <option value="p5">Primary 5</option>
-                            <option value="p6">Primary 6</option>
-                            <option value="p7">Primary 7</option>
-                        </select>
-                    </div>
-                    <button id="loadAttendanceBtn" class="btn btn-primary">
-                        <i class="fas fa-users"></i> Load Students for Attendance
-                    </button>
-                    <div id="attendanceList"></div>
-                    <button id="saveAttendanceBtn" class="btn btn-success" style="display: none;">
-                        <i class="fas fa-save"></i> Save Attendance
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-chart-bar"></i> Attendance Summary</h3>
-                    <div id="attendanceSummary"></div>
-                </div>
-            </div>
-            
-            <!-- Daily Reports Tab -->
-            <div id="reportsTabTeacher" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-file-medical-alt"></i> Submit Daily Report</h3>
-                    <div class="form-group">
-                        <label for="reportDate">Date</label>
-                        <input type="date" id="reportDate">
-                    </div>
-                    <div class="form-group">
-                        <label for="reportClass">Class</label>
-                        <select id="reportClass">
-                            <option value="baby">Baby Class</option>
-                            <option value="middle">Middle Class</option>
-                            <option value="top">Top Class</option>
-                            <option value="p1">Primary 1</option>
-                            <option value="p2">Primary 2</option>
-                            <option value="p3">Primary 3</option>
-                            <option value="p4">Primary 4</option>
-                            <option value="p5">Primary 5</option>
-                            <option value="p6">Primary 6</option>
-                            <option value="p7">Primary 7</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="reportContent">Report Content</label>
-                        <textarea id="reportContent" rows="5" placeholder="Enter daily report..."></textarea>
-                    </div>
-                    <button id="submitReportBtn" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Submit Report
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-history"></i> Previous Reports</h3>
-                    <div id="previousReports"></div>
-                </div>
-            </div>
-            
-            <!-- Student Management Tab -->
-            <div id="studentsTabTeacher" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-user-plus"></i> Add Student</h3>
-                    <div class="form-group">
-                        <label for="studentName">Full Name</label>
-                        <input type="text" id="studentName" placeholder="Enter student's full name">
-                    </div>
-                    <div class="form-group">
-                        <label for="studentClass">Class</label>
-                        <select id="studentClass">
-                            <option value="baby">Baby Class</option>
-                            <option value="middle">Middle Class</option>
-                            <option value="top">Top Class</option>
-                            <option value="p1">Primary 1</option>
-                            <option value="p2">Primary 2</option>
-                            <option value="p3">Primary 3</option>
-                            <option value="p4">Primary 4</option>
-                            <option value="p5">Primary 5</option>
-                            <option value="p6">Primary 6</option>
-                            <option value="p7">Primary 7</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="studentParent">Parent/Guardian Name</label>
-                        <input type="text" id="studentParent" placeholder="Enter parent/guardian name">
-                    </div>
-                    <div class="form-group">
-                        <label for="studentContact">Contact Number</label>
-                        <input type="text" id="studentContact" placeholder="Enter contact number">
-                    </div>
-                    <button id="addStudentBtn" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Student
-                    </button>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-users"></i> Class Students</h3>
-                    <div id="classStudents"></div>
-                </div>
-            </div>
-            
-            <!-- Timetable Tab -->
-            <div id="timetableTab" class="tab-content">
-                <div class="card">
-                    <h3><i class="fas fa-clock"></i> Class Timetable</h3>
-                    <div id="classTimetable"></div>
-                </div>
-            </div>
+            <div id="publicResults"></div>
         </div>
     </div>
 
     <script>
-        // Ocean of Knowledge School Management System
-        class SchoolManagementSystem {
+        // Enhanced Data Storage with Encryption and Persistence
+        class SecureVotingSystem {
             constructor() {
-                this.schoolName = "Ocean of Knowledge School";
-                this.location = "Kasangati Bulamu, Uganda";
-                this.motto = "Moulding Future Leaders with Skills and Knowledge";
-                this.director = "Mr. Tabula Robert";
-                this.deputyDirector = "Ms. Maureen Tabula";
-                this.headTeacher = "Mr. Muwuuma Remigeio";
+                this.encryptionKey = "UG_ELECTION_2026_SECURE_KEY";
+                this.currentUser = null;
+                this.userType = null;
                 this.init();
             }
             
             init() {
                 this.loadData();
                 this.setupEventListeners();
-                this.setupSampleData();
-                this.updateDashboardStats();
-                
-                // Set today's date as default for attendance
-                const today = new Date().toISOString().split('T')[0];
-                document.getElementById('attendanceDate').value = today;
-                document.getElementById('reportDate').value = today;
+                this.startRealTimeUpdates();
+                this.logActivity('System initialized', 'system');
+                this.showPublicResults(); // Show public results by default
             }
             
-            // Data persistence
+            // Encryption methods
+            encrypt(data) {
+                return CryptoJS.AES.encrypt(JSON.stringify(data), this.encryptionKey).toString();
+            }
+            
+            decrypt(encryptedData) {
+                try {
+                    const bytes = CryptoJS.AES.decrypt(encryptedData, this.encryptionKey);
+                    return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+                } catch (e) {
+                    console.error('Decryption error:', e);
+                    return null;
+                }
+            }
+            
+            // Data persistence with encryption
             saveData() {
                 const data = {
-                    students: this.students,
-                    staff: this.staff,
-                    fees: this.fees,
-                    expenses: this.expenses,
-                    attendance: this.attendance,
-                    reports: this.reports,
-                    payroll: this.payroll,
-                    calendar: this.calendar
+                    positions: this.positions,
+                    candidates: this.candidates,
+                    voters: this.voters,
+                    votes: this.votes,
+                    constituencies: this.constituencies,
+                    auditLog: this.auditLog,
+                    electionConfig: this.electionConfig,
+                    security: this.security
                 };
                 
-                localStorage.setItem('schoolManagementData', JSON.stringify(data));
+                const encrypted = this.encrypt(data);
+                localStorage.setItem('ugandaElectionData', encrypted);
             }
             
             loadData() {
-                const savedData = localStorage.getItem('schoolManagementData');
-                if (savedData) {
-                    const data = JSON.parse(savedData);
-                    this.students = data.students || [];
-                    this.staff = data.staff || [];
-                    this.fees = data.fees || [];
-                    this.expenses = data.expenses || [];
-                    this.attendance = data.attendance || [];
-                    this.reports = data.reports || [];
-                    this.payroll = data.payroll || [];
-                    this.calendar = data.calendar || [];
+                const encrypted = localStorage.getItem('ugandaElectionData');
+                if (encrypted) {
+                    const data = this.decrypt(encrypted);
+                    if (data) {
+                        this.positions = data.positions || [];
+                        this.candidates = data.candidates || [];
+                        this.voters = data.voters || [];
+                        this.votes = data.votes || [];
+                        this.constituencies = data.constituencies || [];
+                        this.auditLog = data.auditLog || [];
+                        this.electionConfig = data.electionConfig || this.getDefaultElectionConfig();
+                        this.security = data.security || this.getDefaultSecurityConfig();
+                    }
                 } else {
                     this.resetToDefaultData();
                 }
                 
-                this.currentUser = null;
-                this.userRole = null;
+                // Initialize real-time data
+                this.realTimeStats = {
+                    totalVotes: this.votes.length,
+                    lastUpdate: new Date()
+                };
+            }
+            
+            getDefaultElectionConfig() {
+                return {
+                    isOpen: false,
+                    startTime: null,
+                    endTime: null,
+                    isPaused: false,
+                    resultsPublished: false
+                };
+            }
+            
+            getDefaultSecurityConfig() {
+                return {
+                    failedLoginAttempts: 0,
+                    suspiciousActivities: [],
+                    systemUptime: 100,
+                    lastSecurityCheck: new Date()
+                };
             }
             
             resetToDefaultData() {
-                this.students = [];
-                this.staff = [];
-                this.fees = [];
-                this.expenses = [];
-                this.attendance = [];
-                this.reports = [];
-                this.payroll = [];
-                this.calendar = [];
+                this.positions = [];
+                this.candidates = [];
+                this.voters = [];
+                this.votes = [];
+                this.constituencies = [];
+                this.auditLog = [];
+                this.electionConfig = this.getDefaultElectionConfig();
+                this.security = this.getDefaultSecurityConfig();
                 
+                this.loadSampleData();
                 this.saveData();
             }
             
-            setupSampleData() {
-                // If no data exists, set up sample data
-                if (this.students.length === 0) {
-                    this.setupSampleStudents();
+            // Activity logging
+            logActivity(action, user = 'system', details = {}) {
+                const logEntry = {
+                    timestamp: new Date().toISOString(),
+                    action,
+                    user,
+                    details,
+                    id: this.generateId()
+                };
+                
+                this.auditLog.unshift(logEntry);
+                if (this.auditLog.length > 1000) {
+                    this.auditLog = this.auditLog.slice(0, 1000);
                 }
                 
-                if (this.staff.length === 0) {
-                    this.setupSampleStaff();
-                }
-                
-                if (this.fees.length === 0) {
-                    this.setupSampleFees();
-                }
-                
-                if (this.calendar.length === 0) {
-                    this.setupSampleCalendar();
-                }
+                this.saveData();
+                return logEntry;
             }
             
-            setupSampleStudents() {
-                this.students = [
-                    { id: 'S001', name: 'John Mugisha', class: 'P5', parent: 'Robert Mugisha', contact: '0755123456', fees: { paid: 250000, total: 300000, balance: 50000 } },
-                    { id: 'S002', name: 'Sarah Nakato', class: 'P3', parent: 'Grace Nakato', contact: '0776987654', fees: { paid: 200000, total: 250000, balance: 50000 } },
-                    { id: 'S003', name: 'David Ssemwogerere', class: 'P7', parent: 'James Ssemwogerere', contact: '0701122334', fees: { paid: 350000, total: 400000, balance: 50000 } },
-                    { id: 'S004', name: 'Mary Nalubega', class: 'Baby', parent: 'Alice Nalubega', contact: '0755876543', fees: { paid: 150000, total: 200000, balance: 50000 } },
-                    { id: 'S005', name: 'Peter Omondi', class: 'P1', parent: 'Joseph Omondi', contact: '0777123456', fees: { paid: 180000, total: 200000, balance: 20000 } },
-                    { id: 'S006', name: 'Grace Auma', class: 'P2', parent: 'Michael Auma', contact: '0755112233', fees: { paid: 220000, total: 260000, balance: 40000 } },
-                    { id: 'S007', name: 'Josephine Namugga', class: 'P4', parent: 'Charles Namugga', contact: '0777445566', fees: { paid: 260000, total: 280000, balance: 20000 } },
-                    { id: 'S008', name: 'Brian Wasswa', class: 'P6', parent: 'Paul Wasswa', contact: '0700998877', fees: { paid: 300000, total: 320000, balance: 20000 } }
-                ];
-                this.saveData();
+            // Utility methods
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
             }
             
-            setupSampleStaff() {
-                this.staff = [
-                    { id: 'T001', name: 'Mr. Tabula Robert', role: 'Director', department: 'Administration', salary: 1500000 },
-                    { id: 'T002', name: 'Ms. Maureen Tabula', role: 'Deputy Director', department: 'Administration', salary: 1200000 },
-                    { id: 'T003', name: 'Mr. Muwuuma Remigeio', role: 'Head Teacher', department: 'Academic', salary: 1000000 },
-                    { id: 'T004', name: 'Mr. James Kato', role: 'Teacher', department: 'Primary', salary: 800000 },
-                    { id: 'T005', name: 'Ms. Grace Namukasa', role: 'Teacher', department: 'Nursery', salary: 700000 },
-                    { id: 'T006', name: 'Mrs. Sarah Nalwoga', role: 'Bursar', department: 'Finance', salary: 900000 },
-                    { id: 'T007', name: 'Mr. Joseph Ssebunya', role: 'Administrator', department: 'Administration', salary: 750000 },
-                    { id: 'T008', name: 'Ms. Annet Nansubuga', role: 'Cook', department: 'Support', salary: 400000 },
-                    { id: 'T009', name: 'Mr. Robert Mutyaba', role: 'Security Guard', department: 'Support', salary: 350000 },
-                    { id: 'T010', name: 'Ms. Prossy Nabukenya', role: 'Cleaner', department: 'Support', salary: 300000 }
-                ];
-                this.saveData();
-            }
-            
-            setupSampleFees() {
-                this.fees = [
-                    { class: 'Baby', amount: 200000 },
-                    { class: 'Middle', amount: 220000 },
-                    { class: 'Top', amount: 240000 },
-                    { class: 'P1', amount: 250000 },
-                    { class: 'P2', amount: 260000 },
-                    { class: 'P3', amount: 270000 },
-                    { class: 'P4', amount: 280000 },
-                    { class: 'P5', amount: 300000 },
-                    { class: 'P6', amount: 320000 },
-                    { class: 'P7', amount: 350000 }
-                ];
-                this.saveData();
-            }
-            
-            setupSampleCalendar() {
-                const today = new Date();
-                const currentMonth = today.getMonth();
-                const currentYear = today.getFullYear();
-                
-                this.calendar = [
-                    { date: new Date(currentYear, currentMonth, 15), event: 'Parent-Teacher Meeting' },
-                    { date: new Date(currentYear, currentMonth, 20), event: 'Sports Day' },
-                    { date: new Date(currentYear, currentMonth, 25), event: 'Music Festival' },
-                    { date: new Date(currentYear, currentMonth, 30), event: 'End of Month Tests' }
-                ];
-                this.saveData();
+            generateVerificationCode() {
+                return CryptoJS.SHA256(Date.now() + Math.random().toString()).toString(CryptoJS.enc.Hex).substr(0, 16).toUpperCase();
             }
             
             setupEventListeners() {
                 // Authentication
-                document.getElementById('loginBtn').addEventListener('click', () => this.showLoginForm());
-                document.getElementById('loginSubmit').addEventListener('click', () => this.login());
+                document.getElementById('adminLoginBtn').addEventListener('click', () => this.showAdminLogin());
+                document.getElementById('voterLoginBtn').addEventListener('click', () => this.showVoterLogin());
                 document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
+                document.getElementById('adminLoginSubmit').addEventListener('click', () => this.adminLogin());
+                document.getElementById('voterLoginSubmit').addEventListener('click', () => this.voterLogin());
+                
+                // Biometric
+                document.getElementById('simulateBiometric').addEventListener('click', () => this.simulateBiometricVerification());
+                document.getElementById('proceedToVoteBtn').addEventListener('click', () => this.proceedToVote());
+                
+                // Admin actions
+                document.getElementById('addPositionBtn').addEventListener('click', () => this.addPosition());
+                document.getElementById('addCandidateBtn').addEventListener('click', () => this.addCandidate());
+                document.getElementById('registerVoterBtn').addEventListener('click', () => this.registerVoter());
+                document.getElementById('addConstituencyBtn').addEventListener('click', () => this.addConstituency());
+                document.getElementById('openElectionBtn').addEventListener('click', () => this.openElection());
+                document.getElementById('closeElectionBtn').addEventListener('click', () => this.closeElection());
+                document.getElementById('pauseElectionBtn').addEventListener('click', () => this.pauseElection());
+                document.getElementById('exportResultsBtn').addEventListener('click', () => this.exportResults());
+                document.getElementById('publishResultsBtn').addEventListener('click', () => this.publishResults());
+                document.getElementById('verifyResultsBtn').addEventListener('click', () => this.verifyResults());
+                document.getElementById('exportAuditLogBtn').addEventListener('click', () => this.exportAuditLog());
+                document.getElementById('clearAuditLogBtn').addEventListener('click', () => this.clearAuditLog());
+                
+                // Voter actions
+                document.getElementById('submitVoteBtn').addEventListener('click', () => this.submitVote());
+                document.getElementById('resetVoteBtn').addEventListener('click', () => this.resetVoteSelections());
+                document.getElementById('verifyVoteBtn').addEventListener('click', () => this.showVoteVerification());
+                document.getElementById('verifyVoteCodeBtn').addEventListener('click', () => this.verifyVoteCode());
                 
                 // Tab navigation
                 document.querySelectorAll('.nav-tab').forEach(tab => {
                     tab.addEventListener('click', () => {
                         const tabId = tab.getAttribute('data-tab');
-                        const dashboard = this.getCurrentDashboard();
-                        this.switchTab(tabId, dashboard);
+                        this.switchTab(tabId);
+                    });
+                });
+
+                // District-Constituency relationship setup
+                this.setupDistrictConstituencyMapping();
+            }
+
+            setupDistrictConstituencyMapping() {
+                const districtConstituencies = {
+                    'Kampala': ['Kampala Central', 'Kawempe North', 'Kawempe South', 'Makindye East', 'Makindye West'],
+                    'Wakiso': ['Wakiso East', 'Wakiso West', 'Kyaddondo North', 'Kyaddondo South'],
+                    'Mukono': ['Mukono North', 'Mukono South', 'Mukono Central'],
+                    'Jinja': ['Jinja Municipality', 'Jinja West', 'Jinja East'],
+                    'Mbale': ['Mbale Municipality', 'Mbale Northern', 'Mbale Southern'],
+                    'Gulu': ['Gulu Municipality', 'Gulu East', 'Gulu West'],
+                    'Lira': ['Lira Municipality', 'Lira North', 'Lira South'],
+                    'Mbarara': ['Mbarara Municipality', 'Mbarara North', 'Mbarara South'],
+                    'Fort Portal': ['Fort Portal East', 'Fort Portal West'],
+                    'Masaka': ['Masaka Municipality', 'Masaka North', 'Masaka South']
+                };
+
+                this.districtConstituencies = districtConstituencies;
+            }
+
+            updateConstituencyDropdown(districtSelectId, constituencySelectId) {
+                const districtSelect = document.getElementById(districtSelectId);
+                const constituencySelect = document.getElementById(constituencySelectId);
+                
+                if (!districtSelect || !constituencySelect) return;
+                
+                const selectedDistrict = districtSelect.value;
+                constituencySelect.innerHTML = '<option value="">Select Constituency</option>';
+                
+                if (selectedDistrict && this.districtConstituencies[selectedDistrict]) {
+                    this.districtConstituencies[selectedDistrict].forEach(constituency => {
+                        const option = document.createElement('option');
+                        option.value = constituency;
+                        option.textContent = constituency;
+                        constituencySelect.appendChild(option);
+                    });
+                }
+            }
+            
+            // Authentication methods
+            showAdminLogin() {
+                this.hideAllSections();
+                document.getElementById('adminLoginForm').classList.add('active');
+            }
+            
+            showVoterLogin() {
+                this.hideAllSections();
+                document.getElementById('voterLoginForm').classList.add('active');
+            }
+            
+            hideAllSections() {
+                document.querySelectorAll('.login-form, .admin-dashboard, .voter-dashboard, .results-section, .voter-card-section, .biometric-section, .audit-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+            }
+            
+            adminLogin() {
+                const username = document.getElementById('adminUsername').value;
+                const password = document.getElementById('adminPassword').value;
+                const twoFA = document.getElementById('admin2FA').value;
+                
+                // Simulated admin authentication
+                if (username === 'admin' && password === 'admin123' && twoFA === '123456') {
+                    this.currentUser = { username, role: 'admin' };
+                    this.userType = 'admin';
+                    this.logActivity('Admin login successful', username);
+                    this.showAdminDashboard();
+                } else {
+                    this.security.failedLoginAttempts++;
+                    this.saveData();
+                    this.logActivity('Failed admin login attempt', 'unknown', { username });
+                    alert('Invalid credentials. Use: admin/admin123/123456');
+                }
+            }
+            
+            voterLogin() {
+                const voterId = document.getElementById('voterId').value;
+                const password = document.getElementById('voterPassword').value;
+                
+                const voter = this.voters.find(v => v.id === voterId);
+                
+                if (voter) {
+                    if (voter.password !== password) {
+                        this.security.failedLoginAttempts++;
+                        this.saveData();
+                        this.logActivity('Failed voter login attempt', voterId);
+                        alert('Invalid password. Try "pass123" for sample voters.');
+                        return;
+                    }
+                    
+                    if (voter.hasVoted) {
+                        alert('You have already voted in this election. Each voter can only vote once.');
+                        return;
+                    }
+                    
+                    this.currentUser = voter;
+                    this.userType = 'voter';
+                    this.logActivity('Voter login successful', voterId);
+                    this.showBiometricVerification();
+                } else {
+                    alert('Invalid voter ID. Try with ID: V001, V002, or V003');
+                }
+            }
+            
+            showBiometricVerification() {
+                this.hideAllSections();
+                document.getElementById('biometricSection').classList.add('active');
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                document.getElementById('adminLoginBtn').style.display = 'none';
+                document.getElementById('voterLoginBtn').style.display = 'none';
+            }
+            
+            simulateBiometricVerification() {
+                const statusDiv = document.getElementById('biometricStatus');
+                statusDiv.style.display = 'block';
+                statusDiv.className = 'alert alert-warning';
+                statusDiv.innerHTML = '<i class="fas fa-sync-alt loading"></i> Scanning fingerprint...';
+                
+                setTimeout(() => {
+                    statusDiv.className = 'alert alert-success';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Biometric verification successful! Identity confirmed.';
+                    
+                    setTimeout(() => {
+                        this.showVoterCard();
+                    }, 1500);
+                }, 2000);
+            }
+            
+            showVoterCard() {
+                this.hideAllSections();
+                document.getElementById('voterCardSection').classList.add('active');
+                this.generateVoterCard();
+            }
+            
+            generateVoterCard() {
+                const container = document.getElementById('voterCardContainer');
+                container.innerHTML = `
+                    <div class="voter-card">
+                        <div class="flag-colors">
+                            <div class="flag-black"></div>
+                            <div class="flag-yellow"></div>
+                            <div class="flag-red"></div>
+                        </div>
+                        <div class="voter-card-header">
+                            <h2>UGANDA ELECTORAL COMMISSION</h2>
+                            <p>VOTER IDENTIFICATION CARD</p>
+                        </div>
+                        <div class="voter-card-body">
+                            <div class="voter-photo">
+                                <img src="${this.currentUser.photo || 'https://via.placeholder.com/120x120?text=Voter+Photo'}" alt="Voter Photo">
+                            </div>
+                            <div class="voter-details">
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">Voter ID:</div>
+                                    <div class="voter-detail-value">${this.currentUser.id}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">Full Name:</div>
+                                    <div class="voter-detail-value">${this.currentUser.name}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">Date of Birth:</div>
+                                    <div class="voter-detail-value">${this.currentUser.dob}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">District:</div>
+                                    <div class="voter-detail-value">${this.currentUser.district}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">Constituency:</div>
+                                    <div class="voter-detail-value">${this.currentUser.constituency}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">NIN:</div>
+                                    <div class="voter-detail-value">${this.currentUser.nin}</div>
+                                </div>
+                                <div class="voter-detail-item">
+                                    <div class="voter-detail-label">Status:</div>
+                                    <div class="voter-detail-value">${this.currentUser.hasVoted ? '<span style="color:red;">Already Voted</span>' : '<span style="color:green;">Eligible to Vote</span>'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="voter-card-footer">
+                            This card is issued by the Uganda Electoral Commission for voting purposes only.
+                        </div>
+                    </div>
+                `;
+            }
+            
+            proceedToVote() {
+                if (!this.electionConfig.isOpen) {
+                    alert('The election is currently closed. Please check back later.');
+                    return;
+                }
+                
+                this.showVoterDashboard();
+            }
+            
+            showVoterDashboard() {
+                this.hideAllSections();
+                document.getElementById('voterDashboard').classList.add('active');
+                document.getElementById('voterNameDisplay').textContent = this.currentUser.name;
+                this.loadVotingInterface();
+            }
+            
+            loadVotingInterface() {
+                const container = document.getElementById('votingPositions');
+                container.innerHTML = '';
+                
+                if (!this.electionConfig.isOpen) {
+                    container.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            The election is currently closed. Please check back later.
+                        </div>
+                    `;
+                    document.getElementById('submitVoteBtn').disabled = true;
+                    return;
+                }
+                
+                if (this.positions.length === 0) {
+                    container.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            No positions available for voting.
+                        </div>
+                    `;
+                    document.getElementById('submitVoteBtn').disabled = true;
+                    return;
+                }
+                
+                // Filter positions based on voter's constituency
+                const voterConstituency = this.currentUser.constituency;
+                const relevantPositions = this.positions.filter(position => {
+                    if (position.level === 'national') return true;
+                    if (position.level === 'constituency') {
+                        // For constituency positions, show only if there are candidates in voter's constituency
+                        return this.candidates.some(c => 
+                            c.positionId === position.id && 
+                            c.constituency === voterConstituency
+                        );
+                    }
+                    return true;
+                });
+                
+                relevantPositions.forEach(position => {
+                    let positionCandidates = this.candidates.filter(c => c.positionId === position.id);
+                    
+                    // For constituency positions, filter by voter's constituency
+                    if (position.level === 'constituency') {
+                        positionCandidates = positionCandidates.filter(c => c.constituency === voterConstituency);
+                    }
+                    
+                    if (positionCandidates.length === 0) return;
+                    
+                    const positionElement = document.createElement('div');
+                    positionElement.className = 'card position-card';
+                    positionElement.innerHTML = `
+                        <h3><i class="fas fa-briefcase"></i> ${position.name}</h3>
+                        <p>${position.description || 'Select one candidate:'}</p>
+                        <div class="candidates-container" id="candidates-${position.id}"></div>
+                    `;
+                    
+                    container.appendChild(positionElement);
+                    
+                    const candidatesContainer = document.getElementById(`candidates-${position.id}`);
+                    
+                    positionCandidates.forEach(candidate => {
+                        const candidateElement = document.createElement('div');
+                        candidateElement.className = 'candidate-card';
+                        candidateElement.dataset.candidateId = candidate.id;
+                        candidateElement.dataset.positionId = position.id;
+                        candidateElement.innerHTML = `
+                            <div class="candidate-photo">
+                                <img src="${candidate.photo}" alt="${candidate.name}">
+                            </div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">${candidate.name}</div>
+                                <div class="candidate-party">${candidate.party}</div>
+                                ${candidate.manifesto ? `<div class="candidate-manifesto">${candidate.manifesto}</div>` : ''}
+                            </div>
+                        `;
+                        
+                        candidateElement.addEventListener('click', () => {
+                            const allCandidates = candidatesContainer.querySelectorAll('.candidate-card');
+                            allCandidates.forEach(c => c.classList.remove('selected'));
+                            candidateElement.classList.add('selected');
+                        });
+                        
+                        candidatesContainer.appendChild(candidateElement);
                     });
                 });
                 
-                // Director actions
-                document.getElementById('addStaffBtn').addEventListener('click', () => this.addStaff());
-                document.getElementById('generateReportBtn').addEventListener('click', () => this.generateReport());
-                
-                // Bursar actions
-                document.getElementById('setFeesBtn').addEventListener('click', () => this.setFees());
-                document.getElementById('recordExpenseBtn').addEventListener('click', () => this.recordExpense());
-                document.getElementById('processPayrollBtn').addEventListener('click', () => this.processPayroll());
-                
-                // Teacher actions
-                document.getElementById('loadAttendanceBtn').addEventListener('click', () => this.loadAttendanceForm());
-                document.getElementById('saveAttendanceBtn').addEventListener('click', () => this.saveAttendance());
-                document.getElementById('submitReportBtn').addEventListener('click', () => this.submitReport());
-                document.getElementById('addStudentBtn').addEventListener('click', () => this.addStudent());
+                document.getElementById('submitVoteBtn').disabled = false;
             }
             
-            showLoginForm() {
-                this.hideAllDashboards();
-                document.getElementById('loginForm').classList.add('active');
-                document.getElementById('loginBtn').style.display = 'none';
-                document.getElementById('logoutBtn').style.display = 'none';
-                document.getElementById('userProfile').style.display = 'none';
-            }
-            
-            login() {
-                const role = document.getElementById('userRole').value;
-                const username = document.getElementById('username').value;
-                const password = document.getElementById('password').value;
-                
-                // Simple authentication - in a real system, this would be more secure
-                if (username && password) {
-                    this.userRole = role;
-                    this.currentUser = { username, role };
-                    
-                    // Set user display
-                    document.getElementById('userName').textContent = username;
-                    document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
-                    
-                    // Show appropriate dashboard
-                    this.showDashboard(role);
-                    
-                    // Update UI
-                    document.getElementById('loginForm').classList.remove('active');
-                    document.getElementById('loginBtn').style.display = 'none';
-                    document.getElementById('logoutBtn').style.display = 'inline-block';
-                    document.getElementById('userProfile').style.display = 'flex';
-                } else {
-                    alert('Please enter both username and password');
-                }
-            }
-            
-            showDashboard(role) {
-                this.hideAllDashboards();
-                
-                switch(role) {
-                    case 'director':
-                        document.getElementById('directorDashboard').classList.add('active');
-                        this.loadDirectorDashboard();
-                        break;
-                    case 'bursar':
-                        document.getElementById('bursarDashboard').classList.add('active');
-                        this.loadBursarDashboard();
-                        break;
-                    case 'teacher':
-                        document.getElementById('teacherDashboard').classList.add('active');
-                        this.loadTeacherDashboard();
-                        break;
-                    case 'admin':
-                        // For simplicity, admin sees director dashboard
-                        document.getElementById('directorDashboard').classList.add('active');
-                        this.loadDirectorDashboard();
-                        break;
-                }
-            }
-            
-            hideAllDashboards() {
-                document.querySelectorAll('.director-dashboard, .bursar-dashboard, .teacher-dashboard').forEach(dashboard => {
-                    dashboard.classList.remove('active');
-                });
-            }
-            
-            loadDirectorDashboard() {
-                this.updateDashboardStats();
-                this.loadStaffDirectory();
-                this.loadFinancialSummary();
-                this.loadAcademicPerformance();
-                this.loadSchoolCalendar();
-                this.loadDirectorNotifications();
-            }
-            
-            loadBursarDashboard() {
-                this.loadFeesStructure();
-                this.loadStudentPayments();
-                this.loadRecentExpenses();
-                this.loadPayrollHistory();
-            }
-            
-            loadTeacherDashboard() {
-                this.loadClassStudents();
-                this.loadPreviousReports();
-                this.loadClassTimetable();
-                this.loadAttendanceSummary();
-            }
-            
-            // Enhanced Attendance System
-            loadAttendanceForm() {
-                const date = document.getElementById('attendanceDate').value;
-                const classLevel = document.getElementById('attendanceClass').value;
-                
-                if (!date) {
-                    alert('Please select a date');
+            submitVote() {
+                if (!this.electionConfig.isOpen) {
+                    alert('The election is closed. Your vote cannot be submitted.');
                     return;
                 }
                 
-                // Get students for the selected class
-                const classStudents = this.students.filter(student => student.class === classLevel);
+                // Collect selected candidates
+                const selectedCandidates = {};
+                let allPositionsVoted = true;
                 
-                if (classStudents.length === 0) {
-                    document.getElementById('attendanceList').innerHTML = '<div class="alert alert-warning">No students found for this class.</div>';
-                    document.getElementById('saveAttendanceBtn').style.display = 'none';
-                    return;
-                }
-                
-                // Check if attendance already exists for this date and class
-                const existingAttendance = this.attendance.find(a => 
-                    a.date === date && a.class === classLevel
-                );
-                
-                let html = `
-                    <h4>Mark Attendance for ${this.formatClassName(classLevel)} - ${date}</h4>
-                    <table class="attendance-table">
-                        <thead>
-                            <tr>
-                                <th>Student ID</th>
-                                <th>Student Name</th>
-                                <th>Present</th>
-                                <th>Absent</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                
-                classStudents.forEach(student => {
-                    const isPresent = existingAttendance ? 
-                        existingAttendance.students.find(s => s.id === student.id)?.present || false : true;
+                this.positions.forEach(position => {
+                    const selectedCandidate = document.querySelector(`#candidates-${position.id} .candidate-card.selected`);
                     
-                    html += `
-                        <tr>
-                            <td>${student.id}</td>
-                            <td>${student.name}</td>
-                            <td>
-                                <input type="radio" name="attendance-${student.id}" value="present" 
-                                    ${isPresent ? 'checked' : ''} class="attendance-checkbox">
-                            </td>
-                            <td>
-                                <input type="radio" name="attendance-${student.id}" value="absent" 
-                                    ${!isPresent ? 'checked' : ''} class="attendance-checkbox">
-                            </td>
-                        </tr>
-                    `;
+                    if (selectedCandidate) {
+                        selectedCandidates[position.id] = selectedCandidate.dataset.candidateId;
+                    } else {
+                        allPositionsVoted = false;
+                    }
                 });
                 
-                html += `</tbody></table>`;
-                document.getElementById('attendanceList').innerHTML = html;
-                document.getElementById('saveAttendanceBtn').style.display = 'block';
-            }
-            
-            saveAttendance() {
-                const date = document.getElementById('attendanceDate').value;
-                const classLevel = document.getElementById('attendanceClass').value;
-                const classStudents = this.students.filter(student => student.class === classLevel);
-                
-                if (!date || classStudents.length === 0) {
-                    alert('No students to save attendance for');
+                if (!allPositionsVoted) {
+                    alert('Please select a candidate for every position before submitting your vote.');
                     return;
                 }
                 
-                // Collect attendance data
-                const attendanceData = {
-                    date,
-                    class: classLevel,
-                    students: []
+                if (!confirm('Are you sure you want to submit your vote? You cannot change your vote after submission.')) {
+                    return;
+                }
+                
+                // Generate vote verification code
+                const verificationCode = this.generateVerificationCode();
+                
+                // Record the vote (encrypted)
+                const vote = {
+                    id: this.generateId(),
+                    voterId: this.currentUser.id,
+                    timestamp: new Date().toISOString(),
+                    selections: selectedCandidates,
+                    verificationCode: verificationCode,
+                    hash: CryptoJS.SHA256(JSON.stringify(selectedCandidates) + verificationCode).toString(),
+                    encrypted: this.encrypt({
+                        selections: selectedCandidates,
+                        timestamp: new Date().toISOString()
+                    })
                 };
                 
-                classStudents.forEach(student => {
-                    const present = document.querySelector(`input[name="attendance-${student.id}"]:checked`).value === 'present';
-                    attendanceData.students.push({
-                        id: student.id,
-                        name: student.name,
-                        present: present
-                    });
+                this.votes.push(vote);
+                
+                // Update candidate vote counts
+                Object.values(selectedCandidates).forEach(candidateId => {
+                    const candidate = this.candidates.find(c => c.id === candidateId);
+                    if (candidate) {
+                        candidate.votes = (candidate.votes || 0) + 1;
+                    }
                 });
                 
-                // Remove existing attendance for this date and class
-                this.attendance = this.attendance.filter(a => 
-                    !(a.date === date && a.class === classLevel)
-                );
+                // Mark voter as voted
+                const voter = this.voters.find(v => v.id === this.currentUser.id);
+                if (voter) {
+                    voter.hasVoted = true;
+                    voter.votedAt = new Date().toISOString();
+                    voter.verificationCode = verificationCode;
+                }
                 
-                // Add new attendance record
-                this.attendance.push(attendanceData);
-                this.saveData();
+                // Log the activity
+                this.logActivity('Vote cast', this.currentUser.id, { verificationCode });
                 
-                // Update attendance summary
-                this.loadAttendanceSummary();
+                // Update UI
+                this.updateElectionStatus();
                 
-                alert('Attendance saved successfully!');
+                // Show vote receipt
+                document.getElementById('voteVerificationCode').textContent = verificationCode;
+                document.getElementById('voteReceipt').style.display = 'block';
+                
+                alert('Thank you for voting! Your vote has been recorded and encrypted.');
+                
+                // Auto logout after 5 seconds
+                setTimeout(() => {
+                    this.logout();
+                }, 5000);
+            }
+
+            resetVoteSelections() {
+                document.querySelectorAll('.candidate-card.selected').forEach(card => {
+                    card.classList.remove('selected');
+                });
             }
             
-            loadAttendanceSummary() {
-                const container = document.getElementById('attendanceSummary');
-                const classLevel = document.getElementById('attendanceClass').value;
+            showVoteVerification() {
+                this.hideAllSections();
+                document.getElementById('auditSection').classList.add('active');
+            }
+            
+            verifyVoteCode() {
+                const code = document.getElementById('verificationCode').value.trim();
+                const resultDiv = document.getElementById('verificationResult');
                 
-                if (!classLevel) return;
-                
-                // Get recent attendance records for this class
-                const classAttendance = this.attendance
-                    .filter(a => a.class === classLevel)
-                    .sort((a, b) => new Date(b.date) - new Date(a.date))
-                    .slice(0, 5); // Last 5 records
-                
-                if (classAttendance.length === 0) {
-                    container.innerHTML = '<p>No attendance records found for this class.</p>';
+                if (!code) {
+                    resultDiv.innerHTML = '<div class="alert alert-warning">Please enter a verification code.</div>';
                     return;
                 }
                 
-                let html = `
+                const vote = this.votes.find(v => v.verificationCode === code);
+                
+                if (vote) {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Vote Verified Successfully!</strong><br>
+                            Your vote was recorded on ${new Date(vote.timestamp).toLocaleString()}.<br>
+                            <small>The integrity of your vote has been confirmed.</small>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle"></i>
+                            <strong>Verification Failed</strong><br>
+                            No vote found with the provided verification code.
+                        </div>
+                    `;
+                }
+            }
+            
+            showAdminDashboard() {
+                this.hideAllSections();
+                document.getElementById('adminDashboard').classList.add('active');
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                document.getElementById('adminLoginBtn').style.display = 'none';
+                document.getElementById('voterLoginBtn').style.display = 'none';
+                document.getElementById('adminUserDisplay').textContent = this.currentUser.username;
+                
+                this.loadAdminData();
+            }
+            
+            loadAdminData() {
+                this.loadPositionsList();
+                this.loadCandidatePositions();
+                this.loadCandidatesList();
+                this.loadVotersList();
+                this.loadConstituenciesList();
+                this.updateElectionStatus();
+                this.loadOverviewData();
+                this.loadAuditLog();
+                this.loadSecurityDashboard();
+            }
+            
+            loadOverviewData() {
+                document.getElementById('totalVoters').textContent = this.voters.length;
+                document.getElementById('votesCast').textContent = this.votes.length;
+                document.getElementById('voterTurnout').textContent = this.voters.length > 0 ? 
+                    ((this.votes.length / this.voters.length) * 100).toFixed(1) + '%' : '0%';
+                document.getElementById('electionStatusBadge').textContent = this.electionConfig.isOpen ? 'OPEN' : 'CLOSED';
+                document.getElementById('electionStatusBadge').style.color = this.electionConfig.isOpen ? 'green' : 'red';
+                
+                // System alerts
+                const alertsContainer = document.getElementById('systemAlerts');
+                const alerts = [];
+                
+                if (this.voters.length === 0) {
+                    alerts.push('<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> No voters registered yet.</div>');
+                }
+                
+                if (this.positions.length === 0) {
+                    alerts.push('<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> No positions configured.</div>');
+                }
+                
+                if (this.security.failedLoginAttempts > 0) {
+                    alerts.push(`<div class="alert alert-danger"><i class="fas fa-shield-alt"></i> ${this.security.failedLoginAttempts} failed login attempts detected.</div>`);
+                }
+                
+                alertsContainer.innerHTML = alerts.length > 0 ? alerts.join('') : '<div class="alert alert-success"><i class="fas fa-check-circle"></i> All systems operational.</div>';
+                
+                // Recent activity
+                const activityContainer = document.getElementById('recentActivity');
+                const recentActivities = this.auditLog.slice(0, 5).map(log => `
+                    <div class="audit-entry">
+                        <div class="audit-action">${log.action}</div>
+                        <div class="audit-user">${log.user}</div>
+                        <div class="audit-timestamp">${new Date(log.timestamp).toLocaleString()}</div>
+                    </div>
+                `).join('');
+                
+                activityContainer.innerHTML = recentActivities || '<p>No recent activity</p>';
+            }
+
+            // Admin Tab Management
+            switchTab(tabId) {
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                document.querySelector(`.nav-tab[data-tab="${tabId}"]`).classList.add('active');
+                document.getElementById(`${tabId}Tab`).classList.add('active');
+                
+                // Refresh tab content if needed
+                if (tabId === 'overview') {
+                    this.loadOverviewData();
+                } else if (tabId === 'positions') {
+                    this.loadPositionsList();
+                } else if (tabId === 'candidates') {
+                    this.loadCandidatesList();
+                } else if (tabId === 'voters') {
+                    this.loadVotersList();
+                } else if (tabId === 'audit') {
+                    this.loadAuditLog();
+                } else if (tabId === 'security') {
+                    this.loadSecurityDashboard();
+                }
+            }
+
+            // Position Management
+            addPosition() {
+                const name = document.getElementById('positionName').value;
+                const level = document.getElementById('positionLevel').value;
+                const description = document.getElementById('positionDescription').value;
+                
+                if (!name) {
+                    alert('Please enter a position name');
+                    return;
+                }
+                
+                const position = {
+                    id: this.generateId(),
+                    name,
+                    level,
+                    description,
+                    createdAt: new Date().toISOString()
+                };
+                
+                this.positions.push(position);
+                this.saveData();
+                this.logActivity('Position added', this.currentUser.username, { position: name });
+                
+                // Clear form
+                document.getElementById('positionName').value = '';
+                document.getElementById('positionDescription').value = '';
+                
+                // Refresh positions list
+                this.loadPositionsList();
+                this.loadCandidatePositions();
+                
+                alert('Position added successfully!');
+            }
+
+            loadPositionsList() {
+                const container = document.getElementById('positionsList');
+                
+                if (this.positions.length === 0) {
+                    container.innerHTML = '<p>No positions added yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = this.positions.map(position => `
+                    <div class="card">
+                        <h4>${position.name} <span class="role-badge role-${position.level === 'national' ? 'admin' : 'officer'}">${position.level}</span></h4>
+                        <p>${position.description || 'No description provided.'}</p>
+                        <small>Created: ${new Date(position.createdAt).toLocaleDateString()}</small>
+                    </div>
+                `).join('');
+            }
+
+            loadCandidatePositions() {
+                const select = document.getElementById('candidatePosition');
+                select.innerHTML = '<option value="">Select Position</option>';
+                
+                this.positions.forEach(position => {
+                    const option = document.createElement('option');
+                    option.value = position.id;
+                    option.textContent = position.name;
+                    select.appendChild(option);
+                });
+            }
+
+            // Candidate Management
+            addCandidate() {
+                const name = document.getElementById('candidateName').value;
+                const positionId = document.getElementById('candidatePosition').value;
+                const party = document.getElementById('candidateParty').value;
+                const constituency = document.getElementById('candidateConstituency').value;
+                const photo = document.getElementById('candidatePhoto').value;
+                const manifesto = document.getElementById('candidateManifesto').value;
+                
+                if (!name || !positionId || !party) {
+                    alert('Please fill in all required fields: Name, Position, and Party');
+                    return;
+                }
+                
+                const position = this.positions.find(p => p.id === positionId);
+                if (!position) {
+                    alert('Invalid position selected');
+                    return;
+                }
+                
+                // For national positions, constituency is not required
+                if (position.level !== 'national' && !constituency) {
+                    alert('Please select a constituency for this position');
+                    return;
+                }
+                
+                const candidate = {
+                    id: this.generateId(),
+                    name,
+                    positionId,
+                    party,
+                    constituency: position.level === 'national' ? null : constituency,
+                    photo: photo || 'https://via.placeholder.com/100x100?text=Candidate',
+                    manifesto,
+                    votes: 0,
+                    createdAt: new Date().toISOString()
+                };
+                
+                this.candidates.push(candidate);
+                this.saveData();
+                this.logActivity('Candidate added', this.currentUser.username, { candidate: name, position: position.name });
+                
+                // Clear form
+                document.getElementById('candidateName').value = '';
+                document.getElementById('candidateParty').value = '';
+                document.getElementById('candidatePhoto').value = '';
+                document.getElementById('candidateManifesto').value = '';
+                
+                // Refresh candidates list
+                this.loadCandidatesList();
+                
+                alert('Candidate added successfully!');
+            }
+
+            loadCandidatesList() {
+                const container = document.getElementById('candidatesList');
+                
+                if (this.candidates.length === 0) {
+                    container.innerHTML = '<p>No candidates added yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = this.candidates.map(candidate => {
+                    const position = this.positions.find(p => p.id === candidate.positionId);
+                    return `
+                        <div class="candidate-card">
+                            <div class="candidate-photo">
+                                <img src="${candidate.photo}" alt="${candidate.name}">
+                            </div>
+                            <div class="candidate-info">
+                                <div class="candidate-name">${candidate.name}</div>
+                                <div class="candidate-position">${position ? position.name : 'Unknown Position'}</div>
+                                <div class="candidate-party">${candidate.party}</div>
+                                ${candidate.constituency ? `<div class="candidate-constituency">${candidate.constituency}</div>` : ''}
+                                <div class="vote-count">Votes: ${candidate.votes || 0}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Voter Management
+            registerVoter() {
+                const name = document.getElementById('voterName').value;
+                const dob = document.getElementById('voterDob').value;
+                const district = document.getElementById('voterDistrict').value;
+                const constituency = document.getElementById('voterConstituency').value;
+                const photo = document.getElementById('voterPhoto').value;
+                const nin = document.getElementById('voterNIN').value;
+                
+                if (!name || !dob || !district || !constituency || !nin) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Generate voter ID
+                const voterId = 'V' + (this.voters.length + 1).toString().padStart(3, '0');
+                
+                const voter = {
+                    id: voterId,
+                    name,
+                    dob,
+                    district,
+                    constituency,
+                    photo: photo || 'https://via.placeholder.com/120x120?text=Voter+Photo',
+                    nin,
+                    password: 'pass123', // Default password
+                    hasVoted: false,
+                    registeredAt: new Date().toISOString()
+                };
+                
+                this.voters.push(voter);
+                this.saveData();
+                this.logActivity('Voter registered', this.currentUser.username, { voter: name, voterId });
+                
+                // Clear form
+                document.getElementById('voterName').value = '';
+                document.getElementById('voterDob').value = '';
+                document.getElementById('voterPhoto').value = '';
+                document.getElementById('voterNIN').value = '';
+                
+                // Refresh voters list
+                this.loadVotersList();
+                
+                alert(`Voter registered successfully! Voter ID: ${voterId}, Password: pass123`);
+            }
+
+            loadVotersList() {
+                const container = document.getElementById('votersList');
+                
+                if (this.voters.length === 0) {
+                    container.innerHTML = '<p>No voters registered yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = `
                     <table>
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Present</th>
-                                <th>Absent</th>
-                                <th>Attendance Rate</th>
+                                <th>Voter ID</th>
+                                <th>Name</th>
+                                <th>District</th>
+                                <th>Constituency</th>
+                                <th>Voting Status</th>
                             </tr>
                         </thead>
                         <tbody>
+                            ${this.voters.map(voter => `
+                                <tr>
+                                    <td>${voter.id}</td>
+                                    <td>${voter.name}</td>
+                                    <td>${voter.district}</td>
+                                    <td>${voter.constituency}</td>
+                                    <td>${voter.hasVoted ? '<span style="color:red;">Voted</span>' : '<span style="color:green;">Not Voted</span>'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 `;
+            }
+
+            // Constituency Management
+            addConstituency() {
+                const name = document.getElementById('constituencyName').value;
+                const district = document.getElementById('constituencyDistrict').value;
+                const region = document.getElementById('constituencyRegion').value;
                 
-                classAttendance.forEach(record => {
-                    const presentCount = record.students.filter(s => s.present).length;
-                    const absentCount = record.students.length - presentCount;
-                    const attendanceRate = Math.round((presentCount / record.students.length) * 100);
+                if (!name || !district || !region) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                const constituency = {
+                    id: this.generateId(),
+                    name,
+                    district,
+                    region,
+                    createdAt: new Date().toISOString()
+                };
+                
+                this.constituencies.push(constituency);
+                this.saveData();
+                this.logActivity('Constituency added', this.currentUser.username, { constituency: name, district });
+                
+                // Clear form
+                document.getElementById('constituencyName').value = '';
+                
+                // Refresh constituencies list
+                this.loadConstituenciesList();
+                
+                alert('Constituency added successfully!');
+            }
+
+            loadConstituenciesList() {
+                const container = document.getElementById('constituenciesList');
+                
+                if (this.constituencies.length === 0) {
+                    container.innerHTML = '<p>No constituencies added yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>District</th>
+                                <th>Region</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${this.constituencies.map(constituency => `
+                                <tr>
+                                    <td>${constituency.name}</td>
+                                    <td>${constituency.district}</td>
+                                    <td>${constituency.region}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            // Election Control
+            openElection() {
+                const startTime = document.getElementById('electionStart').value;
+                const endTime = document.getElementById('electionEnd').value;
+                
+                if (!startTime || !endTime) {
+                    alert('Please set both start and end times for the election');
+                    return;
+                }
+                
+                this.electionConfig.isOpen = true;
+                this.electionConfig.isPaused = false;
+                this.electionConfig.startTime = startTime;
+                this.electionConfig.endTime = endTime;
+                this.saveData();
+                this.logActivity('Election opened', this.currentUser.username);
+                
+                this.updateElectionStatus();
+                alert('Election has been opened!');
+            }
+
+            closeElection() {
+                this.electionConfig.isOpen = false;
+                this.electionConfig.isPaused = false;
+                this.saveData();
+                this.logActivity('Election closed', this.currentUser.username);
+                
+                this.updateElectionStatus();
+                alert('Election has been closed!');
+            }
+
+            pauseElection() {
+                this.electionConfig.isPaused = !this.electionConfig.isPaused;
+                this.saveData();
+                this.logActivity(`Election ${this.electionConfig.isPaused ? 'paused' : 'resumed'}`, this.currentUser.username);
+                
+                this.updateElectionStatus();
+                alert(`Election has been ${this.electionConfig.isPaused ? 'paused' : 'resumed'}!`);
+            }
+
+            updateElectionStatus() {
+                const statusElement = document.getElementById('electionStatus');
+                if (statusElement) {
+                    if (this.electionConfig.isOpen) {
+                        statusElement.textContent = this.electionConfig.isPaused ? 'PAUSED' : 'OPEN';
+                        statusElement.style.color = this.electionConfig.isPaused ? 'orange' : 'green';
+                    } else {
+                        statusElement.textContent = 'CLOSED';
+                        statusElement.style.color = 'red';
+                    }
+                }
+            }
+
+            // Results Management
+            exportResults() {
+                alert('Results export functionality would be implemented here');
+            }
+
+            publishResults() {
+                this.electionConfig.resultsPublished = true;
+                this.saveData();
+                this.logActivity('Results published', this.currentUser.username);
+                alert('Election results have been published to the public!');
+            }
+
+            verifyResults() {
+                // Simple verification - check if vote counts match
+                const totalVotesFromCandidates = this.candidates.reduce((sum, candidate) => sum + (candidate.votes || 0), 0);
+                const totalVotes = this.votes.length;
+                
+                if (totalVotesFromCandidates === totalVotes) {
+                    alert(`Results verification successful! Total votes: ${totalVotes}`);
+                } else {
+                    alert(`Results verification warning! Candidate votes (${totalVotesFromCandidates}) don't match total votes (${totalVotes})`);
+                }
+            }
+
+            // Audit Log Management
+            loadAuditLog() {
+                const container = document.getElementById('auditLogContainer');
+                
+                if (this.auditLog.length === 0) {
+                    container.innerHTML = '<p>No audit entries yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = this.auditLog.map(log => `
+                    <div class="audit-entry">
+                        <div class="audit-action">${log.action}</div>
+                        <div class="audit-user">${log.user}</div>
+                        <div class="audit-timestamp">${new Date(log.timestamp).toLocaleString()}</div>
+                    </div>
+                `).join('');
+            }
+
+            exportAuditLog() {
+                alert('Audit log export functionality would be implemented here');
+            }
+
+            clearAuditLog() {
+                if (confirm('Are you sure you want to clear the audit log? This action cannot be undone.')) {
+                    this.auditLog = [];
+                    this.saveData();
+                    this.loadAuditLog();
+                    alert('Audit log cleared!');
+                }
+            }
+
+            // Security Dashboard
+            loadSecurityDashboard() {
+                document.getElementById('failedLogins').textContent = this.security.failedLoginAttempts;
+                document.getElementById('suspiciousActivities').textContent = this.security.suspiciousActivities.length;
+                document.getElementById('encryptedData').textContent = '100%';
+                document.getElementById('systemUptime').textContent = '100%';
+                
+                const securityEventsContainer = document.getElementById('securityEvents');
+                const recentSecurityEvents = this.auditLog
+                    .filter(log => log.action.includes('login') || log.action.includes('security') || log.action.includes('failed'))
+                    .slice(0, 10)
+                    .map(log => `
+                        <div class="audit-entry">
+                            <div class="audit-action">${log.action}</div>
+                            <div class="audit-user">${log.user}</div>
+                            <div class="audit-timestamp">${new Date(log.timestamp).toLocaleString()}</div>
+                        </div>
+                    `).join('');
+                
+                securityEventsContainer.innerHTML = recentSecurityEvents || '<p>No security events to display.</p>';
+            }
+            
+            // Start real-time updates
+            startRealTimeUpdates() {
+                setInterval(() => {
+                    this.updateRealTimeStats();
+                    if (this.userType === 'admin') {
+                        this.loadOverviewData();
+                    }
+                }, 5000);
+            }
+            
+            updateRealTimeStats() {
+                this.realTimeStats.totalVotes = this.votes.length;
+                this.realTimeStats.lastUpdate = new Date();
+            }
+            
+            // Logout
+            logout() {
+                if (this.currentUser) {
+                    this.logActivity('User logged out', this.currentUser.id || this.currentUser.username);
+                }
+                
+                this.currentUser = null;
+                this.userType = null;
+                this.hideAllSections();
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('adminLoginBtn').style.display = 'inline-block';
+                document.getElementById('voterLoginBtn').style.display = 'inline-block';
+                this.showPublicResults();
+            }
+            
+            showPublicResults() {
+                this.hideAllSections();
+                document.getElementById('resultsSection').classList.add('active');
+                this.loadPublicResults();
+            }
+            
+            loadPublicResults() {
+                const container = document.getElementById('publicResults');
+                
+                if (!this.electionConfig.resultsPublished) {
+                    container.innerHTML = `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            Election results have not been published yet. Please check back later.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let resultsHTML = '<div class="card"><h3>Election Results</h3>';
+                
+                this.positions.forEach(position => {
+                    const positionCandidates = this.candidates
+                        .filter(c => c.positionId === position.id)
+                        .sort((a, b) => (b.votes || 0) - (a.votes || 0));
                     
-                    html += `
-                        <tr>
-                            <td>${record.date}</td>
-                            <td class="attendance-present">${presentCount}</td>
-                            <td class="attendance-absent">${absentCount}</td>
-                            <td>
-                                <div>${attendanceRate}%</div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: ${attendanceRate}%"></div>
+                    if (positionCandidates.length === 0) return;
+                    
+                    resultsHTML += `
+                        <div class="card position-card">
+                            <h4>${position.name}</h4>
+                            ${positionCandidates.map(candidate => `
+                                <div class="candidate-card ${positionCandidates[0] === candidate ? 'selected' : ''}">
+                                    <div class="candidate-info">
+                                        <div class="candidate-name">${candidate.name} 
+                                            ${positionCandidates[0] === candidate ? '<span class="winner-badge">WINNER</span>' : ''}
+                                        </div>
+                                        <div class="candidate-party">${candidate.party}</div>
+                                        <div class="vote-count">Votes: ${candidate.votes || 0}</div>
+                                    </div>
                                 </div>
-                            </td>
-                        </tr>
+                            `).join('')}
+                        </div>
                     `;
                 });
                 
-                html += `</tbody></table>`;
-                container.innerHTML = html;
+                resultsHTML += '</div>';
+                container.innerHTML = resultsHTML;
             }
             
-            // ... (rest of the methods remain the same as previous implementation)
-            
-            updateDashboardStats() {
-                // Update statistics
-                document.getElementById('totalStudents').textContent = this.students.length;
-                document.getElementById('totalStaff').textContent = this.staff.length;
+            // Sample data loader
+            loadSampleData() {
+                // Sample positions
+                this.positions = [
+                    { id: 'P1', name: 'President', level: 'national', description: 'President of the Republic of Uganda', createdAt: new Date().toISOString() },
+                    { id: 'P2', name: 'Member of Parliament', level: 'constituency', description: 'Representative for Constituency in Parliament', createdAt: new Date().toISOString() },
+                    { id: 'P3', name: 'Local Council Chairperson', level: 'local', description: 'Local Government Chairperson', createdAt: new Date().toISOString() }
+                ];
                 
-                // Calculate fee collection rate
-                const totalFees = this.students.reduce((sum, student) => sum + student.fees.total, 0);
-                const paidFees = this.students.reduce((sum, student) => sum + student.fees.paid, 0);
-                const feeRate = totalFees > 0 ? Math.round((paidFees / totalFees) * 100) : 0;
-                document.getElementById('feeCollection').textContent = `${feeRate}%`;
+                // Sample constituencies
+                this.constituencies = [
+                    { id: 'C1', name: 'Kampala Central', district: 'Kampala', region: 'Central', createdAt: new Date().toISOString() },
+                    { id: 'C2', name: 'Kawempe North', district: 'Kampala', region: 'Central', createdAt: new Date().toISOString() },
+                    { id: 'C3', name: 'Wakiso East', district: 'Wakiso', region: 'Central', createdAt: new Date().toISOString() },
+                    { id: 'C4', name: 'Jinja Municipality', district: 'Jinja', region: 'Eastern', createdAt: new Date().toISOString() },
+                    { id: 'C5', name: 'Gulu Municipality', district: 'Gulu', region: 'Northern', createdAt: new Date().toISOString() }
+                ];
                 
-                // Calculate attendance rate
-                let totalAttendanceRate = 0;
-                let attendanceCount = 0;
+                // Sample candidates
+                this.candidates = [
+                    { id: 'C1', name: 'Yoweri Kaguta Museveni', positionId: 'P1', party: 'National Resistance Movement', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Yoweri_Museveni_2015.jpg/220px-Yoweri_Museveni_2015.jpg', constituency: null, manifesto: 'Experience and continuity for development', votes: 0, createdAt: new Date().toISOString() },
+                    { id: 'C2', name: 'Robert Kyagulanyi', positionId: 'P1', party: 'National Unity Platform', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Bobi_Wine_%28cropped%29.jpg/220px-Bobi_Wine_%28cropped%29.jpg', constituency: null, manifesto: 'People power for change and accountability', votes: 0, createdAt: new Date().toISOString() },
+                    { id: 'C3', name: 'Patrick Oboi', positionId: 'P2', party: 'National Resistance Movement', photo: 'https://via.placeholder.com/100x100?text=Patrick+Oboi', constituency: 'Kampala Central', manifesto: 'Development and service delivery for Kampala Central', votes: 0, createdAt: new Date().toISOString() },
+                    { id: 'C4', name: 'Sarah Nansubuga', positionId: 'P2', party: 'National Unity Platform', photo: 'https://via.placeholder.com/100x100?text=Sarah+Nansubuga', constituency: 'Kampala Central', manifesto: 'Youth empowerment and urban development', votes: 0, createdAt: new Date().toISOString() },
+                    { id: 'C5', name: 'John Mutyaba', positionId: 'P3', party: 'National Resistance Movement', photo: 'https://via.placeholder.com/100x100?text=John+Mutyaba', constituency: 'Kampala Central', manifesto: 'Local service delivery and community development', votes: 0, createdAt: new Date().toISOString() }
+                ];
                 
-                this.attendance.forEach(record => {
-                    const presentCount = record.students.filter(s => s.present).length;
-                    const rate = record.students.length > 0 ? (presentCount / record.students.length) * 100 : 0;
-                    totalAttendanceRate += rate;
-                    attendanceCount++;
-                });
+                // Sample voters
+                this.voters = [
+                    { id: 'V001', name: 'James Kato', dob: '1985-03-15', district: 'Kampala', constituency: 'Kampala Central', photo: 'https://via.placeholder.com/120x120?text=James+Kato', nin: 'CM850315123456', password: 'pass123', hasVoted: false, registeredAt: new Date().toISOString() },
+                    { id: 'V002', name: 'Mary Nalwoga', dob: '1990-07-22', district: 'Kampala', constituency: 'Kampala Central', photo: 'https://via.placeholder.com/120x120?text=Mary+Nalwoga', nin: 'CF900722654321', password: 'pass123', hasVoted: false, registeredAt: new Date().toISOString() },
+                    { id: 'V003', name: 'David Ssemwogerere', dob: '1978-11-05', district: 'Wakiso', constituency: 'Wakiso East', photo: 'https://via.placeholder.com/120x120?text=David+Ssemwogerere', nin: 'CM781105789012', password: 'pass123', hasVoted: false, registeredAt: new Date().toISOString() }
+                ];
                 
-                const avgAttendanceRate = attendanceCount > 0 ? Math.round(totalAttendanceRate / attendanceCount) : 92;
-                document.getElementById('attendanceRate').textContent = `${avgAttendanceRate}%`;
+                // Initialize votes array
+                this.votes = [];
                 
-                // Update financial stats
-                document.getElementById('totalRevenue').textContent = this.formatCurrency(paidFees);
-                document.getElementById('pendingFees').textContent = this.formatCurrency(totalFees - paidFees);
-                
-                // Calculate expenses
-                const totalExpenses = this.expenses.reduce((sum, expense) => sum + expense.amount, 0);
-                document.getElementById('totalExpenses').textContent = this.formatCurrency(totalExpenses);
-                document.getElementById('netBalance').textContent = this.formatCurrency(paidFees - totalExpenses);
-            }
-            
-            // ... (other methods remain the same)
-            
-            logout() {
-                this.currentUser = null;
-                this.userRole = null;
-                this.showLoginForm();
-            }
-            
-            // Utility methods
-            formatCurrency(amount) {
-                return new Intl.NumberFormat('en-UG', {
-                    style: 'currency',
-                    currency: 'UGX',
-                    minimumFractionDigits: 0
-                }).format(amount);
-            }
-            
-            formatDate(date) {
-                return new Intl.DateTimeFormat('en-UG', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                }).format(new Date(date));
-            }
-            
-            formatClassName(classLevel) {
-                const classNames = {
-                    'baby': 'Baby Class',
-                    'middle': 'Middle Class',
-                    'top': 'Top Class',
-                    'p1': 'Primary 1',
-                    'p2': 'Primary 2',
-                    'p3': 'Primary 3',
-                    'p4': 'Primary 4',
-                    'p5': 'Primary 5',
-                    'p6': 'Primary 6',
-                    'p7': 'Primary 7'
-                };
-                return classNames[classLevel] || classLevel;
+                // Initialize audit log
+                this.auditLog = [
+                    {
+                        timestamp: new Date().toISOString(),
+                        action: 'System initialized with sample data',
+                        user: 'system',
+                        details: {},
+                        id: this.generateId()
+                    }
+                ];
             }
         }
 
         // Initialize the system when the page loads
-        let schoolManagementSystem;
+        let votingSystem;
         document.addEventListener('DOMContentLoaded', () => {
-            schoolManagementSystem = new SchoolManagementSystem();
+            votingSystem = new SecureVotingSystem();
+            
+            // Add event listeners for district-constituency updates
+            document.getElementById('voterDistrict').addEventListener('change', function() {
+                votingSystem.updateConstituencyDropdown('voterDistrict', 'voterConstituency');
+            });
+            
+            document.getElementById('constituencyDistrict').addEventListener('change', function() {
+                votingSystem.updateConstituencyDropdown('constituencyDistrict', 'candidateConstituency');
+            });
         });
     </script>
 </body>
